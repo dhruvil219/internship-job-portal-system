@@ -1,0 +1,100 @@
+@model IEnumerable<Application>
+@{
+    ViewData["Title"] = "My Job Applications";
+}
+
+<div class="container py-5 mt-4">
+    <div class="glass-card p-5 animate-fade-in">
+        <h2 class="mb-1 fw-bold"><i class="fa-solid fa-file-invoice text-primary me-3"></i>My Applications</h2>
+        <p class="text-muted mb-4">Track the live progress of all internships and full-time jobs you applied for.</p>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-regular fa-folder-open display-1 text-muted mb-3"></i>
+                <h4 class="text-muted">No Applications Found</h4>
+                <p class="text-muted">You haven't submitted any job application forms yet.</p>
+                <a asp-controller="Jobs" asp-action="Index" class="btn btn-primary px-4 mt-3">Search Opportunities</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Opportunity Role</th>
+                            <th>Company Name</th>
+                            <th>Applied Date</th>
+                            <th>Live Status</th>
+                            <th>Feedback Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var app in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <h6 class="mb-0 fw-bold"><a asp-controller="Jobs" asp-action="Details" asp-route-id="@app.JobId" class="text-decoration-none text-dark">@app.Job.Title</a></h6>
+                                    @if (app.Job.JobType == JobType.Internship)
+                                    {
+                                        <span class="badge badge-internship small">Internship</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-fulltime small">Full-Time</span>
+                                    }
+                                </td>
+                                <td>@app.Job.Company.Name</td>
+                                <td>@app.AppliedAt.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    @if (app.Status == ApplicationStatus.Pending)
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning border px-3 py-1.5 rounded">Pending</span>
+                                    }
+                                    else if (app.Status == ApplicationStatus.Reviewed)
+                                    {
+                                        <span class="badge bg-secondary-subtle text-secondary border px-3 py-1.5 rounded">Reviewed</span>
+                                    }
+                                    else if (app.Status == ApplicationStatus.Shortlisted)
+                                    {
+                                        <span class="badge bg-info-subtle text-info border px-3 py-1.5 rounded">Shortlisted</span>
+                                    }
+                                    else if (app.Status == ApplicationStatus.InterviewScheduled)
+                                    {
+                                        <span class="badge bg-primary-subtle text-primary border px-3 py-1.5 rounded"><i class="fa-solid fa-headset me-1"></i>Interview</span>
+                                    }
+                                    else if (app.Status == ApplicationStatus.Accepted)
+                                    {
+                                        <span class="badge bg-success-subtle text-success border px-3 py-1.5 rounded"><i class="fa-solid fa-circle-check me-1"></i>Accepted</span>
+                                    }
+                                    else if (app.Status == ApplicationStatus.Rejected)
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger border px-3 py-1.5 rounded">Rejected</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-light text-muted border px-3 py-1.5 rounded">@app.Status</span>
+                                    }
+                                </td>
+                                <td class="small text-muted" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                    @(string.IsNullOrEmpty(app.RecruiterNotes) ? "No notes yet" : app.RecruiterNotes)
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a asp-controller="Jobs" asp-action="Details" asp-route-id="@app.JobId" class="btn btn-sm btn-light border" title="View Job Details"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                        @if (!string.IsNullOrEmpty(app.ResumeUrl))
+                                        {
+                                            <a href="@app.ResumeUrl" target="_blank" class="btn btn-sm btn-light border" title="Download Attached Resume"><i class="fa-regular fa-file-pdf"></i></a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

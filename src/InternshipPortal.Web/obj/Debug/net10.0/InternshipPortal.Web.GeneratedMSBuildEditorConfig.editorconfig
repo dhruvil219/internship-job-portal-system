@@ -1,0 +1,148 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = InternshipPortal.Web
+build_property.RootNamespace = InternshipPortal.Web
+build_property.ProjectDir = /Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 10.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Admin/ActivityLogs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vQWN0aXZpdHlMb2dzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Admin/Jobs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vSm9icy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Admin/Recruiters.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vUmVjcnVpdGVycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Admin/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Auth/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXV0aC9BY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Auth/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXV0aC9Gb3Jnb3RQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Auth/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXV0aC9Mb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Auth/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXV0aC9SZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Home/About.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9BYm91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Home/Contact.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Db250YWN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Jobs/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSm9icy9EZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Jobs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSm9icy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Notifications/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTm90aWZpY2F0aW9ucy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Recruiter/Applicants.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjcnVpdGVyL0FwcGxpY2FudHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Recruiter/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjcnVpdGVyL0Rhc2hib2FyZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Recruiter/EditCompany.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjcnVpdGVyL0VkaXRDb21wYW55LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Recruiter/EditJob.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjcnVpdGVyL0VkaXRKb2IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Recruiter/Jobs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjcnVpdGVyL0pvYnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Recruiter/PostJob.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjcnVpdGVyL1Bvc3RKb2IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Recruiter/RegisterCompany.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVjcnVpdGVyL1JlZ2lzdGVyQ29tcGFueS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Student/Applications.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3R1ZGVudC9BcHBsaWNhdGlvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Student/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3R1ZGVudC9EYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Student/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3R1ZGVudC9Qcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/Student/SavedJobs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU3R1ZGVudC9TYXZlZEpvYnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Web/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

@@ -1,0 +1,73 @@
+@model CreateCompanyDto
+@{
+    ViewData["Title"] = "Register Company Profile";
+}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="glass-card p-5 animate-fade-in">
+                <div class="text-center mb-4">
+                    <div class="bg-primary-light text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px;">
+                        <i class="fa-solid fa-building-user fs-4"></i>
+                    </div>
+                    <h2>Company Details</h2>
+                    <p class="text-muted">Register details to get verified and start posting openings.</p>
+                </div>
+
+                <form asp-action="RegisterCompany" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-8">
+                            <label asp-for="Name" class="form-label text-muted small">Company Name</label>
+                            <input asp-for="Name" class="form-control" placeholder="e.g. TechCorp Solutions" required />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Logo Attachment</label>
+                            <input type="file" name="logoFile" class="form-control form-control-sm" accept="image/*" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label text-muted small">Company Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Briefly describe industry operations, scale, and details..."></textarea>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Industry" class="form-label text-muted small">Industry Sector</label>
+                            <input asp-for="Industry" class="form-control" placeholder="e.g. Software Development" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Website" class="form-label text-muted small">Website Link</label>
+                            <input asp-for="Website" class="form-control" placeholder="https://example.com" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Location" class="form-label text-muted small">HQ Location</label>
+                            <input asp-for="Location" class="form-control" placeholder="e.g. Bangalore, India" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="CompanySize" class="form-label text-muted small">Employee Scale</label>
+                            <select asp-for="CompanySize" class="form-select">
+                                <option value="1-10">1-10 Employees</option>
+                                <option value="11-50">11-50 Employees</option>
+                                <option value="51-200">51-200 Employees</option>
+                                <option value="201-500">201-500 Employees</option>
+                                <option value="501-1000">501-1000 Employees</option>
+                                <option value="1000+">1000+ Employees</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="FoundedYear" class="form-label text-muted small">Founded Year</label>
+                            <input asp-for="FoundedYear" class="form-control" placeholder="e.g. 2015" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2.5">Register Profile &amp; Request Approval</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

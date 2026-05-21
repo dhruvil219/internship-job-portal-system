@@ -1,0 +1,12 @@
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/bin/Debug/net8.0/InternshipPortal.Core.deps.json
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/bin/Debug/net8.0/InternshipPortal.Core.dll
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/bin/Debug/net8.0/InternshipPortal.Core.pdb
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/obj/Debug/net8.0/InternshipPortal.Core.csproj.AssemblyReference.cache
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/obj/Debug/net8.0/InternshipPortal.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/obj/Debug/net8.0/InternshipPortal.Core.AssemblyInfoInputs.cache
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/obj/Debug/net8.0/InternshipPortal.Core.AssemblyInfo.cs
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/obj/Debug/net8.0/InternshipPortal.Core.csproj.CoreCompileInputs.cache
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/obj/Debug/net8.0/InternshipPortal.Core.dll
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/obj/Debug/net8.0/refint/InternshipPortal.Core.dll
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/obj/Debug/net8.0/InternshipPortal.Core.pdb
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Core/obj/Debug/net8.0/ref/InternshipPortal.Core.dll

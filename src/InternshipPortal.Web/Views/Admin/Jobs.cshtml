@@ -1,0 +1,98 @@
+@model IEnumerable<Job>
+@{
+    ViewData["Title"] = "Platform Jobs Management";
+}
+<div class="container py-5 mt-4">
+    <div class="glass-card p-5 animate-fade-in">
+        
+        <h2 class="mb-1 fw-bold"><i class="fa-solid fa-briefcase text-primary me-3"></i>Opportunities Administration</h2>
+        <p class="text-muted mb-4">Monitor and manage all jobs/internships published on the platform database.</p>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr class="text-muted small">
+                        <th>Opportunity Title</th>
+                        <th>Host Company</th>
+                        <th>Type &amp; category</th>
+                        <th>Created Date</th>
+                        <th>Total Views</th>
+                        <th>Status</th>
+                        <th>Evaluate Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var job in Model)
+                    {
+                        <tr>
+                            <td>
+                                <h6 class="mb-0 fw-bold"><a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id" class="text-decoration-none text-dark">@job.Title</a></h6>
+                                <span class="text-muted small">Location: @job.Location</span>
+                            </td>
+                            <td>@job.Company.Name</td>
+                            <td>
+                                @if (job.JobType == JobType.Internship)
+                                {
+                                    <span class="badge badge-internship">Internship</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-fulltime">Full-Time</span>
+                                }
+                                <div class="text-muted small mt-1">@job.Category</div>
+                            </td>
+                            <td class="small">@job.CreatedAt.ToString("MMM dd, yyyy")</td>
+                            <td>@job.ViewCount</td>
+                            <td>
+                                @if (job.IsActive)
+                                {
+                                    <span class="badge bg-success-subtle text-success border" id="status-badge-@job.Id">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger-subtle text-danger border" id="status-badge-@job.Id">Deactivated</span>
+                                }
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-warning btn-toggle-job" data-job-id="@job.Id">
+                                    <i class="fa-solid fa-power-off me-1"></i> Toggle Status
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButtons = document.querySelectorAll('.btn-toggle-job');
+            toggleButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const jobId = this.getAttribute('data-job-id');
+                    
+                    fetch(`/Admin/ToggleJobStatus?id=${jobId}`, {
+                        method: 'POST'
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            const badge = document.getElementById(`status-badge-${jobId}`);
+                            if (data.isActive) {
+                                badge.className = 'badge bg-success-subtle text-success border';
+                                badge.textContent = 'Active';
+                            } else {
+                                badge.className = 'badge bg-danger-subtle text-danger border';
+                                badge.textContent = 'Deactivated';
+                            }
+                        }
+                    })
+                    .catch(err => console.error("Error toggling job status", err));
+                });
+            });
+        });
+    </script>
+}

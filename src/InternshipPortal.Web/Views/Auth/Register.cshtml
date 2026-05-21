@@ -1,0 +1,115 @@
+@model RegisterDto
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-10">
+            <div class="glass-card p-5 animate-fade-in">
+                <div class="text-center mb-4">
+                    <div class="bg-primary-light text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px;">
+                        <i class="fa-solid fa-user-plus fs-4"></i>
+                    </div>
+                    <h2>Join CareerPath</h2>
+                    <p class="text-muted">Register to search opportunities or post jobs</p>
+                </div>
+
+                <form asp-controller="Auth" asp-action="Register" method="post" id="registerForm">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                    <!-- Role Card Choice -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="w-100 cursor-pointer">
+                                <input type="radio" asp-for="Role" value="Student" class="btn-check" id="roleStudent" checked />
+                                <div class="card h-100 text-center p-3 border-2 role-select-card" id="cardStudent">
+                                    <i class="fa-solid fa-graduation-cap text-primary fs-2 mb-2"></i>
+                                    <h6 class="mb-1 fw-bold">Student</h6>
+                                    <span class="text-muted small">Search &amp; apply jobs</span>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="w-100 cursor-pointer">
+                                <input type="radio" asp-for="Role" value="Recruiter" class="btn-check" id="roleRecruiter" />
+                                <div class="card h-100 text-center p-3 border-2 role-select-card" id="cardRecruiter">
+                                    <i class="fa-solid fa-briefcase text-muted fs-2 mb-2"></i>
+                                    <h6 class="mb-1 fw-bold">Recruiter</h6>
+                                    <span class="text-muted small">Post jobs &amp; manage candidates</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="FirstName" class="form-label text-muted small">First Name</label>
+                            <input asp-for="FirstName" class="form-control" placeholder="Dhruvil" required />
+                            <span asp-validation-for="FirstName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="LastName" class="form-label text-muted small">Last Name</label>
+                            <input asp-for="LastName" class="form-control" placeholder="Shah" required />
+                            <span asp-validation-for="LastName" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label text-muted small">Email Address</label>
+                        <input asp-for="Email" class="form-control" placeholder="example@domain.com" required />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Password" class="form-label text-muted small">Password</label>
+                            <input asp-for="Password" class="form-control" placeholder="••••••••" required />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label text-muted small">Confirm Password</label>
+                            <input asp-for="ConfirmPassword" class="form-control" placeholder="••••••••" required />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2.5 mb-3">Create Account</button>
+                    
+                    <p class="text-center text-muted small mb-0">Already have an account? <a asp-controller="Auth" asp-action="Login" class="text-decoration-none">Log In</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const roleStudent = document.getElementById('roleStudent');
+            const roleRecruiter = document.getElementById('roleRecruiter');
+            const cardStudent = document.getElementById('cardStudent');
+            const cardRecruiter = document.getElementById('cardRecruiter');
+
+            function updateCardStyles() {
+                if (roleStudent.checked) {
+                    cardStudent.classList.add('border-primary');
+                    cardStudent.querySelector('i').className = 'fa-solid fa-graduation-cap text-primary fs-2 mb-2';
+                    cardRecruiter.classList.remove('border-primary');
+                    cardRecruiter.querySelector('i').className = 'fa-solid fa-briefcase text-muted fs-2 mb-2';
+                } else {
+                    cardRecruiter.classList.add('border-primary');
+                    cardRecruiter.querySelector('i').className = 'fa-solid fa-briefcase text-primary fs-2 mb-2';
+                    cardStudent.classList.remove('border-primary');
+                    cardStudent.querySelector('i').className = 'fa-solid fa-graduation-cap text-muted fs-2 mb-2';
+                }
+            }
+
+            roleStudent.addEventListener('change', updateCardStyles);
+            roleRecruiter.addEventListener('change', updateCardStyles);
+            
+            updateCardStyles(); // Initial Call
+        });
+    </script>
+}

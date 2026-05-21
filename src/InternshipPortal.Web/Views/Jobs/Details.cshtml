@@ -1,0 +1,233 @@
+@model Job
+@{
+    ViewData["Title"] = Model.Title;
+    bool hasApplied = ViewBag.HasApplied ?? false;
+    bool isSaved = ViewBag.IsSaved ?? false;
+}
+
+<div class="container py-5 mt-4">
+    
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Jobs</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <!-- Main Job Info (Left side) -->
+        <div class="col-lg-8">
+            <div class="glass-card p-5 mb-4">
+                
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                    <div class="d-flex align-items-center gap-3">
+                        @if (!string.IsNullOrEmpty(Model.Company.LogoUrl))
+                        {
+                            <img src="@Model.Company.LogoUrl" alt="logo" class="rounded border" style="width: 64px; height: 64px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="bg-primary text-white rounded d-flex align-items-center justify-content-center fw-bold fs-3" style="width: 64px; height: 64px;">
+                                @Model.Company.Name[0]
+                            </div>
+                        }
+                        <div>
+                            <h2 class="mb-1">@Model.Title</h2>
+                            <p class="text-muted mb-0"><i class="fa-regular fa-building me-2"></i>@Model.Company.Name &bull; <i class="fa-solid fa-location-dot mx-2"></i>@Model.Location</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        @if (Model.JobType == JobType.Internship)
+                        {
+                            <span class="badge badge-internship px-3 py-2 rounded-pill fs-6">Internship</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-fulltime px-3 py-2 rounded-pill fs-6">Full-Time</span>
+                        }
+                        
+                        @if (Model.IsRemote)
+                        {
+                            <span class="badge bg-info-subtle text-info px-3 py-2 rounded-pill fs-6"><i class="fa-solid fa-house-laptop me-1"></i>Remote</span>
+                        }
+                    </div>
+                </div>
+
+                <hr />
+
+                <!-- Job Details Info block -->
+                <h4 class="fw-bold mb-3 mt-4">Job Description</h4>
+                <div class="text-muted mb-4" style="white-space: pre-line;">@Model.Description</div>
+
+                @if (!string.IsNullOrEmpty(Model.Requirements))
+                {
+                    <h4 class="fw-bold mb-3 mt-4">Requirements &amp; Qualifications</h4>
+                    <div class="text-muted mb-4" style="white-space: pre-line;">@Model.Requirements</div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.Responsibilities))
+                {
+                    <h4 class="fw-bold mb-3 mt-4">Responsibilities</h4>
+                    <div class="text-muted mb-4" style="white-space: pre-line;">@Model.Responsibilities</div>
+                }
+
+                <h4 class="fw-bold mb-3 mt-4">Skills Required</h4>
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    @foreach (var js in Model.JobSkills)
+                    {
+                        <span class="badge bg-light text-dark border px-3 py-2"><i class="fa-solid fa-code me-2 text-primary"></i>@js.Skill.Name</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Actions & Details (Right side) -->
+        <div class="col-lg-4">
+            
+            <!-- Actions Block -->
+            <div class="glass-card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Salary &amp; Job Terms</h5>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Salary Range:</span>
+                    <strong class="text-primary">
+                        @(Model.MinSalary.HasValue ? $"₹{Model.MinSalary.Value.ToString("N0")} - ₹{Model.MaxSalary?.ToString("N0")} {Model.SalaryPeriod}" : "Unspecified")
+                    </strong>
+                </div>
+                @if (Model.Duration.HasValue)
+                {
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Duration:</span>
+                        <strong>@Model.Duration.Value Months</strong>
+                    </div>
+                }
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Experience Level:</span>
+                    <strong>@Model.ExperienceLevel</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Apply Before:</span>
+                    <strong class="text-danger">@Model.ApplicationDeadline?.ToString("MMM dd, yyyy")</strong>
+                </div>
+                
+                <hr />
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("Student"))
+                    {
+                        @if (hasApplied)
+                        {
+                            <button class="btn btn-success w-100 py-2.5 mb-2" disabled>
+                                <i class="fa-solid fa-circle-check me-2"></i>Already Applied
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-primary w-100 py-2.5 mb-2" data-bs-toggle="modal" data-bs-target="#applyModal">
+                                <i class="fa-solid fa-paper-plane me-2"></i>Apply Now
+                            </button>
+                        }
+
+                        <button class="btn btn-outline-secondary w-100 py-2.5" id="btnDetailSave" data-job-id="@Model.Id">
+                            <i class="@(isSaved ? "fa-solid" : "fa-regular") fa-bookmark me-2"></i>@(isSaved ? "Saved" : "Save Job")
+                        </button>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning small mb-0 text-center">
+                            Only authenticated Student profiles can apply.
+                        </div>
+                    }
+                }
+                else
+                {
+                    <a class="btn btn-primary w-100 py-2.5 mb-2" asp-controller="Auth" asp-action="Login" asp-route-returnUrl="/Jobs/Details/@Model.Id">
+                        Login to Apply
+                    </a>
+                }
+            </div>
+
+            <!-- About Company block -->
+            <div class="glass-card p-4">
+                <h5 class="fw-bold mb-3">About the Company</h5>
+                <h6 class="fw-bold">@Model.Company.Name</h6>
+                <p class="text-muted small">@Model.Company.Description</p>
+                <div class="small mt-2">
+                    <div><i class="fa-solid fa-industry me-2 text-muted"></i>@Model.Company.Industry</div>
+                    @if (!string.IsNullOrEmpty(Model.Company.Website))
+                    {
+                        <div class="mt-1"><i class="fa-solid fa-globe me-2 text-muted"></i><a href="@Model.Company.Website" target="_blank" class="text-decoration-none">Visit Website</a></div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Apply Modal overlay -->
+@if (User.Identity?.IsAuthenticated == true && User.IsInRole("Student") && !hasApplied)
+{
+    <div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="applyModalLabel">Application Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form asp-controller="Student" asp-action="Apply" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="JobId" value="@Model.Id" />
+                    
+                    <div class="modal-body py-4">
+                        <p class="text-muted small">Your uploaded profile resume will be attached automatically.</p>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Cover Letter / Pitch (Optional)</label>
+                            <textarea class="form-control" name="CoverLetter" rows="5" placeholder="Why are you a good fit for this position? Pitch yourself in 2-3 sentences..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-footer border-top-0 pt-0">
+                        <button type="button" class="btn btn-light border" data-bs-modal="dismiss">Cancel</button>
+                        <button type="submit" class="btn btn-primary px-4">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnSave = document.getElementById('btnDetailSave');
+            if (btnSave) {
+                btnSave.addEventListener('click', function() {
+                    const jobId = this.getAttribute('data-job-id');
+                    
+                    fetch(`/Student/ToggleSaveJob?jobId=${jobId}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            const icon = this.querySelector('i');
+                            const span = this.textContent.trim();
+                            if (icon.classList.contains('fa-solid')) {
+                                icon.className = 'fa-regular fa-bookmark me-2';
+                                this.innerHTML = '<i class="fa-regular fa-bookmark me-2"></i>Save Job';
+                            } else {
+                                icon.className = 'fa-solid fa-bookmark me-2';
+                                this.innerHTML = '<i class="fa-solid fa-bookmark me-2"></i>Saved';
+                            }
+                        }
+                    })
+                    .catch(err => console.error("Error toggle bookmark", err));
+                });
+            }
+        });
+    </script>
+}

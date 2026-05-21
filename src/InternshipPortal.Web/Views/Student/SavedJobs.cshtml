@@ -1,0 +1,118 @@
+@model IEnumerable<SavedJob>
+@{
+    ViewData["Title"] = "Saved Opportunities";
+}
+
+<div class="container py-5 mt-4">
+    <div class="glass-card p-5 animate-fade-in">
+        <h2 class="mb-1 fw-bold"><i class="fa-solid fa-bookmark text-primary me-3"></i>Saved Opportunities</h2>
+        <p class="text-muted mb-4">A bookmark catalog of the opportunities you saved to apply later.</p>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-regular fa-bookmark display-1 text-muted mb-3"></i>
+                <h4 class="text-muted">No Saved Jobs Found</h4>
+                <p class="text-muted">You haven't bookmarked any jobs yet.</p>
+                <a asp-controller="Jobs" asp-action="Index" class="btn btn-primary px-4 mt-3">Search Opportunities</a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4" id="savedJobsGrid">
+                @foreach (var sj in Model)
+                {
+                    <div class="col-lg-6 col-12" id="saved-card-@sj.JobId">
+                        <div class="card p-4 h-100 d-flex flex-column justify-content-between shadow-sm">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        @if (!string.IsNullOrEmpty(sj.Job.Company.LogoUrl))
+                                        {
+                                            <img src="@sj.Job.Company.LogoUrl" alt="logo" class="rounded border" style="width: 44px; height: 44px; object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <div class="bg-primary text-white rounded d-flex align-items-center justify-content-center fw-bold" style="width: 44px; height: 44px;">
+                                                @sj.Job.Company.Name[0]
+                                            </div>
+                                        }
+                                        <div>
+                                            <h6 class="mb-0">@sj.Job.Company.Name</h6>
+                                            <span class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i>@sj.Job.Location</span>
+                                        </div>
+                                    </div>
+                                    @if (sj.Job.JobType == JobType.Internship)
+                                    {
+                                        <span class="badge badge-internship px-3 py-1.5 rounded-pill">Internship</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-fulltime px-3 py-1.5 rounded-pill">Full-Time</span>
+                                    }
+                                </div>
+
+                                <h5><a asp-controller="Jobs" asp-action="Details" asp-route-id="@sj.JobId" class="text-decoration-none text-dark fw-bold">@sj.Job.Title</a></h5>
+                                <p class="text-muted small line-clamp-3 mb-3">@sj.Job.Description</p>
+
+                                <div class="d-flex flex-wrap gap-1 mb-4">
+                                    @foreach (var skill in sj.Job.JobSkills.Take(3))
+                                    {
+                                        <span class="badge bg-light text-dark border small">@skill.Skill.Name</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                                <span class="fw-bold text-primary">
+                                    @(sj.Job.MinSalary.HasValue ? $"₹{sj.Job.MinSalary.Value.ToString("N0")} - ₹{sj.Job.MaxSalary?.ToString("N0")} {sj.Job.SalaryPeriod}" : "Unspecified")
+                                </span>
+                                
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-danger btn-remove-save" data-job-id="@sj.JobId" title="Remove Bookmark">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                    <a asp-controller="Jobs" asp-action="Details" asp-route-id="@sj.JobId" class="btn btn-sm btn-primary">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const removeButtons = document.querySelectorAll('.btn-remove-save');
+            removeButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const jobId = this.getAttribute('data-job-id');
+                    
+                    fetch(`/Student/ToggleSaveJob?jobId=${jobId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            const card = document.getElementById(`saved-card-${jobId}`);
+                            card.remove();
+                            
+                            // Check if zero left
+                            const grid = document.getElementById('savedJobsGrid');
+                            if (grid && grid.children.length === 0) {
+                                location.reload();
+                            }
+                        }
+                    })
+                    .catch(err => console.error("Error removing saved job", err));
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,135 @@
+@model IEnumerable<Notification>
+@{
+    ViewData["Title"] = "My Notifications";
+}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="glass-card p-5 animate-fade-in">
+                
+                <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
+                    <div>
+                        <h2 class="mb-0 fw-bold"><i class="fa-regular fa-bell text-primary me-3"></i>Notifications</h2>
+                        <p class="text-muted mb-0">System updates, applications reviews, and recruiter alerts</p>
+                    </div>
+                    @if (Model.Any(n => !n.IsRead))
+                    {
+                        <button class="btn btn-sm btn-outline-secondary" id="btnMarkAllRead"><i class="fa-solid fa-check-double me-1"></i>Mark all as read</button>
+                    }
+                </div>
+
+                @if (!Model.Any())
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="fa-regular fa-bell-slash display-2 text-muted mb-3"></i>
+                        <h5>No notifications yet</h5>
+                        <p class="small">We'll alert you here when something important happens.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex flex-column gap-3" id="notificationsList">
+                        @foreach (var note in Model)
+                        {
+                            <div class="p-3 border rounded @(note.IsRead ? "bg-light opacity-75" : "bg-white shadow-sm border-primary-subtle") d-flex justify-content-between align-items-center note-card" id="note-card-@note.Id" data-note-id="@note.Id">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="mt-1 fs-5">
+                                        @if (note.Type == NotificationType.ApplicationStatusChanged)
+                                        {
+                                            <i class="fa-solid fa-file-invoice text-info"></i>
+                                        }
+                                        else if (note.Type == NotificationType.RecruiterApproved)
+                                        {
+                                            <i class="fa-solid fa-circle-check text-success"></i>
+                                        }
+                                        else if (note.Type == NotificationType.RecruiterRejected)
+                                        {
+                                            <i class="fa-solid fa-circle-xmark text-danger"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-circle-exclamation text-primary"></i>
+                                        }
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1 fw-bold">@note.Title</h6>
+                                        <p class="text-muted small mb-1">@note.Message</p>
+                                        @if (!string.IsNullOrEmpty(note.ActionUrl))
+                                        {
+                                            <a href="@note.ActionUrl" class="small text-decoration-none fw-bold me-3 text-primary btn-note-redirect" data-note-id="@note.Id">View Details <i class="fa-solid fa-arrow-right"></i></a>
+                                        }
+                                        <span class="text-muted small" style="font-size: 0.75rem;">@note.CreatedAt.ToString("MMM dd, hh:mm tt")</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    @if (!note.IsRead)
+                                    {
+                                        <button class="btn btn-sm btn-link text-decoration-none text-muted btn-mark-read" data-note-id="@note.Id" title="Mark as read">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mark individual note read
+            const readButtons = document.querySelectorAll('.btn-mark-read');
+            readButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const noteId = this.getAttribute('data-note-id');
+                    markRead(noteId);
+                });
+            });
+
+            // Redirect handler (mark read first then go)
+            const redirectLinks = document.querySelectorAll('.btn-note-redirect');
+            redirectLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const noteId = this.getAttribute('data-note-id');
+                    const url = this.getAttribute('href');
+                    
+                    fetch(`/Notifications/MarkAsRead?id=${noteId}`, { method: 'POST' })
+                        .then(() => { window.location.href = url; });
+                });
+            });
+
+            // Mark all read
+            const btnAll = document.getElementById('btnMarkAllRead');
+            if (btnAll) {
+                btnAll.addEventListener('click', function() {
+                    fetch('/Notifications/MarkAllAsRead', { method: 'POST' })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.success) {
+                                location.reload();
+                            }
+                        });
+                });
+            }
+
+            function markRead(id) {
+                fetch(`/Notifications/MarkAsRead?id=${id}`, { method: 'POST' })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            const card = document.getElementById(`note-card-${id}`);
+                            card.className = 'p-3 border rounded bg-light opacity-75 d-flex justify-content-between align-items-center note-card';
+                            const markBtn = card.querySelector('.btn-mark-read');
+                            if (markBtn) markBtn.remove();
+                        }
+                    });
+            }
+        });
+    </script>
+}

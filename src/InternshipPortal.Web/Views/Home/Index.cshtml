@@ -1,0 +1,219 @@
+@{
+    ViewData["Title"] = "Find Your Dream Internship or Job";
+}
+
+<!-- Hero Area -->
+<section class="hero-section text-center text-lg-start">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 animate-fade-in">
+                <h1 class="hero-title">
+                    Discover Your Next <span>Career Step</span> here.
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Connecting top students from top universities with innovative start-ups and leading corporate giants. Discover internships and job roles tailored for you.
+                </p>
+                
+                <!-- Search Box -->
+                <form asp-controller="Jobs" asp-action="Index" method="get" class="glass-card p-3 mb-4 d-flex flex-wrap gap-2">
+                    <div class="flex-grow-1 min-w-200">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+                            <input type="text" name="Search" class="form-control border-0 bg-transparent shadow-none" placeholder="Job title, keywords, skills..." />
+                        </div>
+                    </div>
+                    <div class="min-w-150">
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-0 text-muted"><i class="fa-solid fa-location-dot"></i></span>
+                            <input type="text" name="Location" class="form-control border-0 bg-transparent shadow-none" placeholder="Location..." />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4"><i class="fa-solid fa-search me-2"></i>Search</button>
+                </form>
+
+                <!-- Popular Tags -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="text-muted small">Popular:</span>
+                    <a asp-controller="Jobs" asp-action="Index" asp-route-Search=".NET" class="badge rounded-pill bg-light text-dark text-decoration-none px-3 py-2 border">.NET Core</a>
+                    <a asp-controller="Jobs" asp-action="Index" asp-route-Search="React" class="badge rounded-pill bg-light text-dark text-decoration-none px-3 py-2 border">React</a>
+                    <a asp-controller="Jobs" asp-action="Index" asp-route-Search="Python" class="badge rounded-pill bg-light text-dark text-decoration-none px-3 py-2 border">Python</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 d-none d-lg-block animate-fade-in">
+                <!-- Custom Graphics / SVG Mockup representing portal workspace -->
+                <div class="position-relative">
+                    <div class="glass-card p-4 shadow-xl border-1 m-auto" style="max-width: 480px; transform: rotate(-2deg);">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-primary text-white p-2 rounded-3"><i class="fa-solid fa-laptop-code fs-4"></i></div>
+                                <div>
+                                    <h5 class="mb-0">Full-Stack Engineer</h5>
+                                    <span class="text-muted small">TechCorp Solutions</span>
+                                </div>
+                            </div>
+                            <span class="badge badge-internship px-3 py-2 rounded-pill">Internship</span>
+                        </div>
+                        <p class="text-muted small">We are looking for an aspiring .NET Core &amp; React developer to build high performance enterprise systems.</p>
+                        <div class="d-flex gap-2 mb-3">
+                            <span class="badge bg-light text-dark border">C#</span>
+                            <span class="badge bg-light text-dark border">ASP.NET Core</span>
+                            <span class="badge bg-light text-dark border">React</span>
+                        </div>
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <span class="fw-bold text-primary">₹15,000 - ₹25,000 /mo</span>
+                            <span class="text-muted small"><i class="fa-regular fa-clock me-1"></i>2 hours ago</span>
+                        </div>
+                    </div>
+
+                    <!-- Overlay decorative circle -->
+                    <div class="position-absolute top-100 start-0 translate-middle bg-success opacity-10 rounded-circle" style="width: 200px; height: 200px; z-index: -1;"></div>
+                    <div class="position-absolute top-0 start-100 translate-middle bg-primary opacity-10 rounded-circle" style="width: 150px; height: 150px; z-index: -1;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Grid -->
+<section class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-3">
+                    <h2 class="display-5 fw-extrabold text-primary mb-1">@ViewBag.TotalJobs</h2>
+                    <p class="text-muted uppercase fw-semibold tracking-wider">Active Opportunities</p>
+                </div>
+            </div>
+            <div class="col-md-4 border-start border-end">
+                <div class="p-3">
+                    <h2 class="display-5 fw-extrabold text-primary mb-1">@ViewBag.TotalCompanies</h2>
+                    <p class="text-muted uppercase fw-semibold tracking-wider">Verified Companies</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3">
+                    <h2 class="display-5 fw-extrabold text-primary mb-1">10,000+</h2>
+                    <p class="text-muted uppercase fw-semibold tracking-wider">Applications Submitted</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Jobs -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h2 class="mb-1">Featured Internships &amp; Jobs</h2>
+                <p class="text-muted mb-0">Handpicked opportunities from approved premium employers.</p>
+            </div>
+            <a asp-controller="Jobs" asp-action="Index" class="btn btn-outline-primary">Browse All <i class="fa-solid fa-arrow-right ms-2"></i></a>
+        </div>
+        
+        <div class="row g-4">
+            @foreach (var job in ViewBag.FeaturedJobs as IEnumerable<Job>)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-start justify-content-between mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    @if (!string.IsNullOrEmpty(job.Company.LogoUrl))
+                                    {
+                                        <img src="@job.Company.LogoUrl" alt="logo" class="rounded-3 border" style="width: 48px; height: 48px; object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center fw-bold" style="width: 48px; height: 48px;">
+                                            @job.Company.Name[0]
+                                        </div>
+                                    }
+                                    <div>
+                                        <h6 class="mb-0 text-truncate" style="max-width: 150px;">@job.Company.Name</h6>
+                                        <span class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i>@job.Location</span>
+                                    </div>
+                                </div>
+                                @if (job.JobType == JobType.Internship)
+                                {
+                                    <span class="badge badge-internship px-3 py-2 rounded-pill">Internship</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-fulltime px-3 py-2 rounded-pill">Full-Time</span>
+                                }
+                            </div>
+                            
+                            <h5 class="mb-2"><a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id" class="text-decoration-none text-dark">@job.Title</a></h5>
+                            <p class="text-muted small line-clamp-3 mb-3">@job.Description</p>
+                            
+                            <div class="d-flex flex-wrap gap-1 mb-4">
+                                @foreach (var skill in job.JobSkills.Take(3))
+                                {
+                                    <span class="badge bg-light text-dark border">@skill.Skill.Name</span>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <span class="fw-bold text-primary">
+                                @(job.MinSalary.HasValue ? $"₹{job.MinSalary.Value.ToString("N0")}{(job.MaxSalary.HasValue ? $" - ₹{job.MaxSalary.Value.ToString("N0")}" : "")} {job.SalaryPeriod}" : "Unspecified Salary")
+                            </span>
+                            <a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id" class="btn btn-sm btn-light border"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Latest Openings -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="mb-1 text-center">Latest Opportunities</h2>
+        <p class="text-muted text-center mb-5">Apply now before these listings close.</p>
+        
+        <div class="row g-3 justify-content-center">
+            @foreach (var job in ViewBag.RecentJobs as IEnumerable<Job>)
+            {
+                <div class="col-lg-8">
+                    <div class="glass-card p-3 d-flex flex-md-row flex-column justify-content-between align-items-md-center gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="bg-light border text-primary rounded-3 d-flex align-items-center justify-content-center fw-bold fs-4" style="width: 56px; height: 56px;">
+                                @if (!string.IsNullOrEmpty(job.Company.LogoUrl))
+                                {
+                                    <img src="@job.Company.LogoUrl" alt="logo" class="w-100 h-100 rounded-3" style="object-fit: cover;" />
+                                }
+                                else
+                                {
+                                    @job.Company.Name[0]
+                                }
+                            </div>
+                            <div>
+                                <h5 class="mb-1"><a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id" class="text-decoration-none text-dark">@job.Title</a></h5>
+                                <div class="d-flex flex-wrap gap-3 text-muted small">
+                                    <span><i class="fa-solid fa-building me-1"></i>@job.Company.Name</span>
+                                    <span><i class="fa-solid fa-location-dot me-1"></i>@job.Location</span>
+                                    <span><i class="fa-regular fa-calendar me-1"></i>@job.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 justify-content-end">
+                            @if (job.JobType == JobType.Internship)
+                            {
+                                <span class="badge badge-internship px-3 py-2 rounded-pill">Internship</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-fulltime px-3 py-2 rounded-pill">Full-Time</span>
+                            }
+                            <a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id" class="btn btn-primary btn-sm px-4">View &amp; Apply</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

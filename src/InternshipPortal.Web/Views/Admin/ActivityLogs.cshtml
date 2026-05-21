@@ -1,0 +1,49 @@
+@model IEnumerable<ActivityLog>
+@{
+    ViewData["Title"] = "System Logs Audit Trail";
+}
+<div class="container py-5 mt-4">
+    <div class="glass-card p-5 animate-fade-in">
+        
+        <h2 class="mb-1 fw-bold"><i class="fa-solid fa-list-check text-primary me-3"></i>System Audit Trail</h2>
+        <p class="text-muted mb-4">A complete review trail logging action tags, user email descriptions, timestamps, and parameters.</p>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5 text-muted">No system activity logged in DB.</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Timestamp</th>
+                            <th>Identity User</th>
+                            <th>Action Element</th>
+                            <th>Event Description</th>
+                            <th>Entity Type</th>
+                            <th>Entity Reference ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var log in Model)
+                        {
+                            <tr>
+                                <td class="small">@log.CreatedAt.ToString("yyyy-MM-dd hh:mm:ss tt")</td>
+                                <td>
+                                    <h6 class="mb-0 fw-bold">@log.User.FullName</h6>
+                                    <span class="text-muted small">@log.User.Email</span>
+                                </td>
+                                <td><span class="badge bg-light text-dark border">@log.Action</span></td>
+                                <td class="small text-muted" style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">@log.Description</td>
+                                <td><span class="badge bg-primary-light text-primary">@log.EntityType</span></td>
+                                <td class="small">@log.EntityId</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

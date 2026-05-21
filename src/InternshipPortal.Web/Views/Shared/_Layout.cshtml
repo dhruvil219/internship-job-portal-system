@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Internship & Job Portal</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Custom site styling -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    
+    <!-- Navbar Navigation Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-graduation-cap me-2"></i>CareerPath
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Jobs" asp-action="Index">Browse Jobs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="About">About Us</a>
+                        </li>
+                    </ul>
+                    
+                    <div class="d-flex align-items-center gap-3">
+                        <!-- Dark Mode Toggle -->
+                        <button class="theme-toggle-btn" id="themeToggle" title="Toggle Theme">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <!-- Notification Icon -->
+                            <div class="position-relative me-2">
+                                <a asp-controller="Notifications" asp-action="Index" class="text-secondary fs-5" id="navNotificationLink">
+                                    <i class="fa-regular fa-bell"></i>
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="notificationBadge">
+                                        0
+                                    </span>
+                                </a>
+                            </div>
+
+                            <!-- User Dropdown Menu -->
+                            <div class="dropdown">
+                                <button class="btn btn-outline-primary dropdown-toggle d-flex align-items-center gap-2" type="button" id="userMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fa-regular fa-circle-user"></i> @User.Identity.Name
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2" aria-labelledby="userMenuButton">
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Dashboard"><i class="fa-solid fa-chart-line me-2 text-primary"></i>Admin Dashboard</a></li>
+                                    }
+                                    else if (User.IsInRole("Recruiter"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Recruiter" asp-action="Dashboard"><i class="fa-solid fa-building me-2 text-primary"></i>Recruiter Dashboard</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Recruiter" asp-action="PostJob"><i class="fa-solid fa-plus me-2 text-success"></i>Post a Job</a></li>
+                                    }
+                                    else if (User.IsInRole("Student"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Student" asp-action="Dashboard"><i class="fa-solid fa-house-user me-2 text-primary"></i>Student Dashboard</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Student" asp-action="Profile"><i class="fa-solid fa-user me-2 text-success"></i>My Profile</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Student" asp-action="Applications"><i class="fa-solid fa-file-invoice me-2 text-info"></i>My Applications</a></li>
+                                    }
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Auth" asp-action="Logout" method="post" id="logoutForm">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="dropdown-item text-danger"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i>Logout</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <!-- Authenticate Links -->
+                            <a class="btn btn-outline-primary px-4" asp-controller="Auth" asp-action="Login">Log In</a>
+                            <a class="btn btn-primary px-4" asp-controller="Auth" asp-action="Register">Sign Up</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Content Container -->
+    <main role="main" class="pt-5 mt-4 min-vh-100">
+        @RenderBody()
+    </main>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="toast show align-items-center text-white bg-success border-0 shadow-lg animate-fade-in" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fa-solid fa-circle-check me-2"></i> @TempData["SuccessMessage"]
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="toast show align-items-center text-white bg-danger border-0 shadow-lg animate-fade-in" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fa-solid fa-circle-exclamation me-2"></i> @TempData["ErrorMessage"]
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Footer Standard View -->
+    <footer class="border-top footer text-muted bg-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-1">&copy; @DateTime.UtcNow.Year - CareerPath Portal. Built with ASP.NET Core MVC &amp; Bootstrap 5.</p>
+            <div class="d-flex justify-content-center gap-3 mt-2">
+                <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-muted">Privacy Policy</a>
+                <span>&bull;</span>
+                <a asp-controller="Home" asp-action="Contact" class="text-decoration-none text-muted">Contact Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap & jQuery Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Theme Selection and Dynamic Updates JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme Manager
+            const html = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const storedTheme = localStorage.getItem('theme') || 'light';
+            
+            html.setAttribute('data-theme', storedTheme);
+            updateThemeIcon(storedTheme);
+
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme);
+            });
+
+            function updateThemeIcon(theme) {
+                const icon = themeToggle.querySelector('i');
+                if (theme === 'dark') {
+                    icon.className = 'fa-solid fa-sun text-warning';
+                } else {
+                    icon.className = 'fa-solid fa-moon text-dark';
+                }
+            }
+
+            // Notification Check for Authenticated Users
+            const isAuthenticated = @(User.Identity?.IsAuthenticated == true ? "true" : "false");
+            if (isAuthenticated) {
+                function checkNotifications() {
+                    fetch("/Notifications/GetUnreadCount")
+                        .then(response => response.json())
+                        .then(data => {
+                            const badge = document.getElementById("notificationBadge");
+                            if (data.count > 0) {
+                                badge.textContent = data.count;
+                                badge.classList.remove("d-none");
+                            } else {
+                                badge.classList.add("d-none");
+                            }
+                        })
+                        .catch(err => console.error("Error fetching notifications count", err));
+                }
+                
+                checkNotifications();
+                setInterval(checkNotifications, 30000); // Pool every 30s
+            }
+
+            // Auto dismiss toasts
+            const toasts = document.querySelectorAll('.toast');
+            toasts.forEach(toast => {
+                setTimeout(() => {
+                    const bsToast = bootstrap.Toast.getInstance(toast) || new bootstrap.Toast(toast);
+                    bsToast.hide();
+                }, 5000);
+            });
+        });
+    </script>
+
+    <!-- AI Chatbot Floating Widget -->
+    <div id="aiChatbotContainer">
+        <!-- Chat Toggle Button -->
+        <button id="aiChatbotToggleBtn" title="Ask CareerPath AI Advisor">
+            <i class="fa-solid fa-robot"></i>
+            <span class="pulse-indicator"></span>
+        </button>
+
+        <!-- Chat Window -->
+        <div id="aiChatbotWindow" class="d-none">
+            <!-- Header -->
+            <div class="chatbot-header">
+                <div class="chatbot-header-info">
+                    <div class="bot-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h5 class="m-0 text-white fs-6 fw-bold">CareerPath AI Advisor</h5>
+                        <span class="status-indicator">● Online</span>
+                    </div>
+                </div>
+                <button id="aiChatbotCloseBtn" title="Close Chat">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Messages Box -->
+            <div id="aiChatbotMessages" class="chatbot-messages">
+                <div class="chat-message bot-msg">
+                    Hi there! I am your <strong>CareerPath AI Advisor</strong> 🚀. I have direct access to our portal's job postings, employer registries, and skill sets.<br><br>
+                    Ask me anything about active roles, recruiter statuses, resume tips, or interview preparation!
+                </div>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="chatbot-suggestions">
+                <button class="suggest-btn" data-query="Show active internships">🔍 Internships</button>
+                <button class="suggest-btn" data-query="Which companies are hiring?">🏢 Companies</button>
+                <button class="suggest-btn" data-query="What is the status of my applications?">📋 My Status</button>
+                <button class="suggest-btn" data-query="Give me resume tips">📄 Resume Tips</button>
+            </div>
+
+            <!-- Input Form -->
+            <div class="chatbot-input-container">
+                <input type="text" id="aiChatbotInput" placeholder="Ask about jobs, skills, resume..." autocomplete="off" />
+                <button id="aiChatbotSendBtn" title="Send message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium CSS Glassmorphic Styling for AI Chatbot -->
+    <style>
+        #aiChatbotContainer {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1050;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        #aiChatbotToggleBtn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+            border: none;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 8px 32px rgba(13, 110, 253, 0.4);
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #aiChatbotToggleBtn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 40px rgba(13, 110, 253, 0.6);
+        }
+
+        #aiChatbotToggleBtn:active {
+            transform: scale(0.95);
+        }
+
+        #aiChatbotToggleBtn .pulse-indicator {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            background-color: #2ec4b6;
+            border-radius: 50%;
+            border: 2px solid white;
+            animation: chatbotPulse 2s infinite;
+        }
+
+        @@keyframes chatbotPulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 196, 182, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(46, 196, 182, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 196, 182, 0); }
+        }
+
+        #aiChatbotWindow {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            height: 520px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            transform-origin: bottom right;
+            animation: chatWindowOpen 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        [data-theme="dark"] #aiChatbotWindow {
+            background: rgba(33, 37, 41, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+            color: #f8f9fa;
+        }
+
+        @@keyframes chatWindowOpen {
+            from { transform: scale(0.7) translateY(50px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #0d6efd, #0a58ca);
+            padding: 15px 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .chatbot-header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bot-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .status-indicator {
+            font-size: 11px;
+            color: #a7ffd6;
+            display: block;
+            margin-top: 1px;
+            font-weight: 500;
+        }
+
+        #aiChatbotCloseBtn {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        #aiChatbotCloseBtn:hover {
+            color: white;
+            transform: scale(1.15);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            scroll-behavior: smooth;
+        }
+
+        .chatbot-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 3px;
+        }
+        [data-theme="dark"] .chatbot-messages::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .chat-message {
+            max-width: 88%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            animation: chatMessageSlide 0.25s ease-out forwards;
+        }
+
+        @@keyframes chatMessageSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bot-msg {
+            align-self: flex-start;
+            background: rgba(241, 243, 245, 0.95);
+            color: #212529;
+            border-bottom-left-radius: 4px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        [data-theme="dark"] .bot-msg {
+            background: rgba(49, 53, 58, 0.95);
+            color: #f8f9fa;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-msg {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+            color: white;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+        }
+
+        .chatbot-suggestions {
+            padding: 10px 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        [data-theme="dark"] .chatbot-suggestions {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .suggest-btn {
+            background: white;
+            border: 1px solid rgba(13, 110, 253, 0.2);
+            color: #0d6efd;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        [data-theme="dark"] .suggest-btn {
+            background: #2b3035;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #6ea8fe;
+        }
+
+        .suggest-btn:hover {
+            background: #0d6efd;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .chatbot-input-container {
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        [data-theme="dark"] .chatbot-input-container {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(33, 37, 41, 0.95);
+        }
+
+        .chatbot-input-container input {
+            flex: 1;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            background: #f8f9fa;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        [data-theme="dark"] .chatbot-input-container input {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #212529;
+            color: white;
+        }
+
+        .chatbot-input-container input:focus {
+            border-color: #0d6efd;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+        }
+
+        [data-theme="dark"] .chatbot-input-container input:focus {
+            background: #1a1d20;
+        }
+
+        #aiChatbotSendBtn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #0d6efd;
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        #aiChatbotSendBtn:hover {
+            background: #0b5ed7;
+            transform: scale(1.06);
+        }
+
+        /* Typing dots animation */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            padding: 4px 6px;
+        }
+
+        .typing-dot {
+            width: 5px;
+            height: 5px;
+            background: #868e96;
+            border-radius: 50%;
+            animation: chatTypingDot 1.4s infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @@keyframes chatTypingDot {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Markdown styling in messages */
+        .chatbot-messages h3 {
+            font-size: 14.5px;
+            font-weight: 700;
+            margin-top: 5px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            padding-bottom: 3px;
+            color: #0d6efd;
+        }
+        [data-theme="dark"] .chatbot-messages h3 {
+            color: #6ea8fe;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .chatbot-messages h4 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 6px;
+            margin-bottom: 4px;
+        }
+
+        .chatbot-messages ul, .chatbot-messages ol {
+            padding-left: 15px;
+            margin-bottom: 8px;
+        }
+
+        .chatbot-messages li {
+            margin-bottom: 2px;
+        }
+
+        .chatbot-messages table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+            font-size: 11.5px;
+        }
+
+        .chatbot-messages th, .chatbot-messages td {
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 5px 6px;
+            text-align: left;
+        }
+
+        [data-theme="dark"] .chatbot-messages th, [data-theme="dark"] .chatbot-messages td {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chatbot-messages th {
+            background: rgba(0, 0, 0, 0.03);
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .chatbot-messages th {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .chatbot-messages blockquote {
+            border-left: 3px solid #2ec4b6;
+            padding-left: 8px;
+            margin: 8px 0;
+            font-style: italic;
+            color: #495057;
+            font-size: 12px;
+            background: rgba(46, 196, 182, 0.05);
+            padding-top: 4px;
+            padding-bottom: 4px;
+            border-radius: 4px;
+        }
+
+        [data-theme="dark"] .chatbot-messages blockquote {
+            color: #adb5bd;
+            background: rgba(46, 196, 182, 0.08);
+        }
+
+        @@media (max-width: 480px) {
+            #aiChatbotContainer {
+                bottom: 15px;
+                right: 15px;
+            }
+            #aiChatbotWindow {
+                width: calc(100vw - 30px);
+                height: 460px;
+                bottom: 70px;
+            }
+        }
+    </style>
+
+    <!-- AI Chatbot Logic Client Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleBtn = document.getElementById('aiChatbotToggleBtn');
+            const chatWindow = document.getElementById('aiChatbotWindow');
+            const closeBtn = document.getElementById('aiChatbotCloseBtn');
+            const messagesContainer = document.getElementById('aiChatbotMessages');
+            const inputField = document.getElementById('aiChatbotInput');
+            const sendBtn = document.getElementById('aiChatbotSendBtn');
+            const suggestBtns = document.querySelectorAll('.suggest-btn');
+
+            let isTyping = false;
+
+            // Toggle Open/Close
+            toggleBtn.addEventListener('click', () => {
+                chatWindow.classList.toggle('d-none');
+                if (!chatWindow.classList.contains('d-none')) {
+                    inputField.focus();
+                    scrollToBottom();
+                }
+            });
+
+            closeBtn.addEventListener('click', () => {
+                chatWindow.classList.add('d-none');
+            });
+
+            // Handle Input Submission
+            sendBtn.addEventListener('click', submitMessage);
+            inputField.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    submitMessage();
+                }
+            });
+
+            // Handle Suggestions
+            suggestBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const query = btn.getAttribute('data-query');
+                    inputField.value = query;
+                    submitMessage();
+                });
+            });
+
+            function submitMessage() {
+                const messageText = inputField.value.trim();
+                if (!messageText || isTyping) return;
+
+                // 1. Append User Message
+                appendMessage(messageText, 'user-msg');
+                inputField.value = '';
+
+                // 2. Add Typing Indicator
+                isTyping = true;
+                const typingIndicator = appendTypingIndicator();
+                scrollToBottom();
+
+                // 3. Post to API
+                fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message: messageText })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    // Remove Typing Indicator
+                    typingIndicator.remove();
+                    isTyping = false;
+
+                    // Append Bot Response
+                    if (data.success) {
+                        appendMessage(data.response, 'bot-msg', true);
+                    } else {
+                        appendMessage("⚠️ " + data.response, 'bot-msg');
+                    }
+                    scrollToBottom();
+                })
+                .catch(err => {
+                    typingIndicator.remove();
+                    isTyping = false;
+                    appendMessage("⚠️ Failed to reach the Advisor. Please check your connection.", 'bot-msg');
+                    scrollToBottom();
+                    console.error("Chat API Error:", err);
+                });
+            }
+
+            function appendMessage(text, className, isMarkdown = false) {
+                const bubble = document.createElement('div');
+                bubble.className = `chat-message ${className}`;
+                if (isMarkdown) {
+                    bubble.innerHTML = parseMarkdown(text);
+                } else {
+                    bubble.textContent = text;
+                }
+                messagesContainer.appendChild(bubble);
+                return bubble;
+            }
+
+            function appendTypingIndicator() {
+                const bubble = document.createElement('div');
+                bubble.className = 'chat-message bot-msg';
+                bubble.innerHTML = `
+                    <div class="typing-indicator">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                    </div>
+                `;
+                messagesContainer.appendChild(bubble);
+                return bubble;
+            }
+
+            function scrollToBottom() {
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+
+            // Zero-dependency Lightweight Markdown Parser
+            function parseMarkdown(text) {
+                let html = text;
+
+                // Replace Alert boxes
+                html = html.replace(/>\s*\[!(TIP|NOTE|IMPORTANT|WARNING|CAUTION)\]\s*\n/gi, '<blockquote class="alert-box alert-$1">');
+
+                let lines = html.split('\n');
+                let processedLines = [];
+                let inBlockquote = false;
+                let inList = false;
+                let inTable = false;
+                let tableRows = [];
+
+                for (let i = 0; i < lines.length; i++) {
+                    let line = lines[i].trim();
+
+                    // Blockquotes
+                    if (line.startsWith('>')) {
+                        let cleanLine = line.substring(1).trim();
+                        if (!inBlockquote) {
+                            inBlockquote = true;
+                            processedLines.push('<blockquote>' + cleanLine);
+                        } else {
+                            processedLines.push(cleanLine);
+                        }
+                        continue;
+                    } else if (inBlockquote) {
+                        inBlockquote = false;
+                        processedLines.push('</blockquote>');
+                    }
+
+                    // Headers
+                    if (line.startsWith('### ')) {
+                        processedLines.push('<h3>' + line.substring(4) + '</h3>');
+                        continue;
+                    }
+                    if (line.startsWith('#### ')) {
+                        processedLines.push('<h4>' + line.substring(5) + '</h4>');
+                        continue;
+                    }
+
+                    // Markdown tables
+                    if (line.startsWith('|') && line.endsWith('|')) {
+                        if (line.includes('---')) {
+                            continue;
+                        }
+                        let cells = line.split('|').map(c => c.trim()).filter((c, idx, arr) => idx > 0 && idx < arr.length - 1);
+                        if (!inTable) {
+                            inTable = true;
+                            tableRows.push('<table><thead><tr>' + cells.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>');
+                        } else {
+                            tableRows.push('<tr>' + cells.map(c => '<td>' + c + '</td>').join('') + '</tr>');
+                        }
+                        continue;
+                    } else if (inTable) {
+                        inTable = false;
+                        tableRows.push('</tbody></table>');
+                        processedLines.push(tableRows.join(''));
+                        tableRows = [];
+                    }
+
+                    // Lists
+                    if (line.startsWith('* ') || line.startsWith('- ')) {
+                        if (!inList) {
+                            inList = true;
+                            processedLines.push('<ul>');
+                        }
+                        processedLines.push('<li>' + line.substring(2) + '</li>');
+                        continue;
+                    } else if (inList) {
+                        inList = false;
+                        processedLines.push('</ul>');
+                    }
+
+                    processedLines.push(line);
+                }
+
+                if (inBlockquote) processedLines.push('</blockquote>');
+                if (inTable) {
+                    tableRows.push('</tbody></table>');
+                    processedLines.push(tableRows.join(''));
+                }
+                if (inList) processedLines.push('</ul>');
+
+                html = processedLines.join('\n');
+
+                // Bold, Italic, Links
+                html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+                html = html.replace(/_([^_]+)_/g, '<em>$1</em>');
+                html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary fw-bold">$1</a>');
+
+                // Line breaks
+                html = html.replace(/\n/g, '<br>');
+                html = html.replace(/(<br>){2,}/g, '<br><br>');
+
+                return html;
+            }
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

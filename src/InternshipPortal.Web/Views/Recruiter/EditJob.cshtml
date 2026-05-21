@@ -1,0 +1,132 @@
+@model CreateJobDto
+@{
+    ViewData["Title"] = "Edit Job Details";
+    var jobId = ViewBag.JobId;
+}
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="glass-card p-5 animate-fade-in">
+                
+                <h2 class="mb-2 fw-bold"><i class="fa-solid fa-pen text-primary me-2"></i>Edit Opportunity</h2>
+                <p class="text-muted mb-4 border-bottom pb-3">Modify your published job or internship details</p>
+
+                <form asp-action="EditJob" asp-route-id="@jobId" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-8">
+                            <label asp-for="Title" class="form-label text-muted small">Job Title / Role</label>
+                            <input asp-for="Title" class="form-control" required />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="JobType" class="form-label text-muted small">Job Type</label>
+                            <select asp-for="JobType" class="form-select">
+                                <option value="0">Internship</option>
+                                <option value="1">Full-Time</option>
+                                <option value="2">Part-Time</option>
+                                <option value="3">Contract</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label text-muted small">Job Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="5" required></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Requirements" class="form-label text-muted small">Requirements</label>
+                            <textarea asp-for="Requirements" class="form-control" rows="4"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Responsibilities" class="form-label text-muted small">Responsibilities</label>
+                            <textarea asp-for="Responsibilities" class="form-control" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="Category" class="form-label text-muted small">Job Category</label>
+                            <input asp-for="Category" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Location" class="form-label text-muted small">Location</label>
+                            <input asp-for="Location" class="form-control" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="ExperienceLevel" class="form-label text-muted small">Experience Level</label>
+                            <select asp-for="ExperienceLevel" class="form-select">
+                                <option value="Entry">Entry Level</option>
+                                <option value="Mid">Mid Level</option>
+                                <option value="Senior">Senior Level</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4 align-items-center">
+                        <div class="col-md-3">
+                            <label asp-for="MinSalary" class="form-label text-muted small">Minimum Salary (₹)</label>
+                            <input asp-for="MinSalary" type="number" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="MaxSalary" class="form-label text-muted small">Maximum Salary (₹)</label>
+                            <input asp-for="MaxSalary" type="number" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="SalaryPeriod" class="form-label text-muted small">Salary Period</label>
+                            <select asp-for="SalaryPeriod" class="form-select">
+                                <option value="per month">Per Month</option>
+                                <option value="per year">Per Year</option>
+                                <option value="per hour">Per Hour</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="Duration" class="form-label text-muted small">Duration (months)</label>
+                            <input asp-for="Duration" type="number" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="ApplicationDeadline" class="form-label text-muted small">Application Deadline</label>
+                            <input asp-for="ApplicationDeadline" type="date" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="MaxApplicants" class="form-label text-muted small">Max Applicants Limit</label>
+                            <input asp-for="MaxApplicants" type="number" class="form-control" />
+                        </div>
+                        <div class="col-12 form-check ms-3">
+                            <input type="checkbox" asp-for="IsRemote" class="form-check-input" id="isRemoteJobEdit" />
+                            <label class="form-check-label text-muted small" for="isRemoteJobEdit">This is a Remote opportunity</label>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-code text-primary me-2"></i>Update Required Skills</h5>
+                    <div class="border rounded p-3 mb-4 bg-light" style="max-height: 180px; overflow-y: auto;">
+                        <div class="row g-2">
+                            @foreach (var skill in ViewBag.Skills as IEnumerable<Skill>)
+                            {
+                                <div class="col-md-4 col-sm-6">
+                                    <div class="form-check">
+                                        <input type="checkbox" name="SkillIds" class="form-check-input" id="skill-job-edit-@skill.Id" value="@skill.Id" checked="@(Model.SkillIds?.Contains(skill.Id) == true)" />
+                                        <label class="form-check-label small" for="skill-job-edit-@skill.Id">@skill.Name</label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <a asp-action="Jobs" class="btn btn-light border px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-5">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

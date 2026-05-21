@@ -1,0 +1,17 @@
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/bin/Debug/net8.0/InternshipPortal.Infrastructure.deps.json
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/bin/Debug/net8.0/InternshipPortal.Infrastructure.runtimeconfig.json
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/bin/Debug/net8.0/InternshipPortal.Infrastructure.dll
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/bin/Debug/net8.0/InternshipPortal.Infrastructure.pdb
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/bin/Debug/net8.0/InternshipPortal.Core.dll
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/bin/Debug/net8.0/InternshipPortal.Core.pdb
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/InternshipPortal.Infrastructure.csproj.AssemblyReference.cache
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/InternshipPortal.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/InternshipPortal.Infrastructure.AssemblyInfoInputs.cache
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/InternshipPortal.Infrastructure.AssemblyInfo.cs
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/InternshipPortal.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/Internsh.36FC3835.Up2Date
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/InternshipPortal.Infrastructure.dll
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/refint/InternshipPortal.Infrastructure.dll
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/InternshipPortal.Infrastructure.pdb
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/InternshipPortal.Infrastructure.genruntimeconfig.cache
+/Users/dhruvilshah/Documents/dotNET project/src/InternshipPortal.Infrastructure/obj/Debug/net8.0/ref/InternshipPortal.Infrastructure.dll

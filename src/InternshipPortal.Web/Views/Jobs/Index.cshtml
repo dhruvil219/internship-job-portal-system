@@ -1,0 +1,208 @@
+@model PaginatedResult<Job>
+@{
+    ViewData["Title"] = "Search Jobs & Internships";
+    var filter = ViewBag.Filter as JobFilterDto ?? new JobFilterDto();
+}
+
+<div class="container py-5 mt-4">
+    <div class="row g-4">
+        
+        <!-- Filter Left Sidebar -->
+        <div class="col-lg-3">
+            <div class="glass-card p-4">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h5 class="mb-0"><i class="fa-solid fa-sliders text-primary me-2"></i>Filter Options</h5>
+                    <a asp-action="Index" class="text-decoration-none small text-muted">Clear All</a>
+                </div>
+                
+                <form method="get" asp-action="Index">
+                    <!-- Text Search -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Keyword Search</label>
+                        <input type="text" name="Search" class="form-control form-control-sm" placeholder="e.g. .NET Core, React" value="@filter.Search" />
+                    </div>
+
+                    <!-- Location -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Location</label>
+                        <input type="text" name="Location" class="form-control form-control-sm" placeholder="e.g. Bangalore" value="@filter.Location" />
+                    </div>
+
+                    <!-- Job Type -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Job Type</label>
+                        <select name="JobType" class="form-select form-select-sm">
+                            <option value="">All Types</option>
+                            <option value="0" selected="@(filter.JobType == JobType.Internship)">Internship</option>
+                            <option value="1" selected="@(filter.JobType == JobType.FullTime)">Full-Time</option>
+                            <option value="2" selected="@(filter.JobType == JobType.PartTime)">Part-Time</option>
+                        </select>
+                    </div>
+
+                    <!-- Remote Option -->
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" name="IsRemote" class="form-check-input" id="checkRemote" value="true" checked="@(filter.IsRemote == true)" />
+                        <input type="hidden" name="IsRemote" value="false" />
+                        <label class="form-check-label text-muted small" for="checkRemote">Remote Opportunities</label>
+                    </div>
+
+                    <!-- Skill Filters -->
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Skills Required</label>
+                        <div style="max-height: 150px; overflow-y: auto;" class="border rounded p-2 bg-light">
+                            @foreach (var skill in ViewBag.Skills as IEnumerable<Skill>)
+                            {
+                                <div class="form-check small mb-1">
+                                    <input type="checkbox" name="SkillIds" class="form-check-input" id="skill-@skill.Id" value="@skill.Id" checked="@(filter.SkillIds?.Contains(skill.Id) == true)" />
+                                    <label class="form-check-label" for="skill-@skill.Id">@skill.Name</label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm w-100 py-2"><i class="fa-solid fa-filter me-2"></i>Apply Filters</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Search Results list (Right side) -->
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="mb-0">Found @Model.TotalCount Opportunities</h4>
+                    <p class="text-muted small mb-0">Showing Page @Model.Page of @Model.TotalPages</p>
+                </div>
+            </div>
+
+            @if (!Model.Items.Any())
+            {
+                <div class="glass-card p-5 text-center my-4">
+                    <i class="fa-regular fa-folder-open display-1 text-muted mb-4"></i>
+                    <h3>No Opportunities Found</h3>
+                    <p class="text-muted">Try adjusting your filters or keyword query inputs.</p>
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var job in Model.Items)
+                    {
+                        <div class="col-md-6 col-12">
+                            <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            @if (!string.IsNullOrEmpty(job.Company.LogoUrl))
+                                            {
+                                                <img src="@job.Company.LogoUrl" alt="logo" class="rounded border" style="width: 44px; height: 44px; object-fit: cover;" />
+                                            }
+                                            else
+                                            {
+                                                <div class="bg-primary text-white rounded d-flex align-items-center justify-content-center fw-bold" style="width: 44px; height: 44px;">
+                                                    @job.Company.Name[0]
+                                                </div>
+                                            }
+                                            <div>
+                                                <h6 class="mb-0">@job.Company.Name</h6>
+                                                <span class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i>@job.Location</span>
+                                            </div>
+                                        </div>
+                                        @if (job.JobType == JobType.Internship)
+                                        {
+                                            <span class="badge badge-internship px-3 py-1.5 rounded-pill">Internship</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-fulltime px-3 py-1.5 rounded-pill">Full-Time</span>
+                                        }
+                                    </div>
+
+                                    <h5><a asp-action="Details" asp-route-id="@job.Id" class="text-decoration-none text-dark fw-bold">@job.Title</a></h5>
+                                    <p class="text-muted small line-clamp-3 mb-3">@job.Description</p>
+
+                                    <div class="d-flex flex-wrap gap-1 mb-4">
+                                        @foreach (var js in job.JobSkills.Take(3))
+                                        {
+                                            <span class="badge bg-light text-dark border small">@js.Skill.Name</span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                                    <span class="fw-bold text-primary">
+                                        @(job.MinSalary.HasValue ? $"₹{job.MinSalary.Value.ToString("N0")}{(job.MaxSalary.HasValue ? $" - ₹{job.MaxSalary.Value.ToString("N0")}" : "")} {job.SalaryPeriod}" : "Unspecified")
+                                    </span>
+                                    
+                                    <div class="d-flex gap-2">
+                                        @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Student"))
+                                        {
+                                            var savedJobIds = ViewBag.SavedJobIds as HashSet<int> ?? new HashSet<int>();
+                                            var isSaved = savedJobIds.Contains(job.Id);
+                                            <button class="btn btn-sm btn-outline-secondary btn-save-toggle" data-job-id="@job.Id" title="Bookmark Job">
+                                                <i class="@(isSaved ? "fa-solid" : "fa-regular") fa-bookmark text-primary"></i>
+                                            </button>
+                                        }
+                                        <a asp-action="Details" asp-route-id="@job.Id" class="btn btn-sm btn-primary">Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Pagination Nav -->
+                @if (Model.TotalPages > 1)
+                {
+                    <nav class="d-flex justify-content-center mt-5">
+                        <ul class="pagination pagination-sm">
+                            <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                                <a class="page-link" href="?Search=@filter.Search&Location=@filter.Location&JobType=@filter.JobType&IsRemote=@filter.IsRemote&Page=@(Model.Page - 1)">Previous</a>
+                            </li>
+                            @for (int i = 1; i <= Model.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == Model.Page ? "active" : "")">
+                                    <a class="page-link" href="?Search=@filter.Search&Location=@filter.Location&JobType=@filter.JobType&IsRemote=@filter.IsRemote&Page=@i">@i</a>
+                                </li>
+                            }
+                            <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                                <a class="page-link" href="?Search=@filter.Search&Location=@filter.Location&JobType=@filter.JobType&IsRemote=@filter.IsRemote&Page=@(Model.Page + 1)">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleButtons = document.querySelectorAll('.btn-save-toggle');
+            toggleButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const jobId = this.getAttribute('data-job-id');
+                    const icon = this.querySelector('i');
+                    
+                    fetch(`/Student/ToggleSaveJob?jobId=${jobId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            if (icon.classList.contains('fa-solid')) {
+                                icon.className = 'fa-regular fa-bookmark text-primary';
+                            } else {
+                                icon.className = 'fa-solid fa-bookmark text-primary';
+                            }
+                        }
+                    })
+                    .catch(err => console.error("Error saving job", err));
+                });
+            });
+        });
+    </script>
+}

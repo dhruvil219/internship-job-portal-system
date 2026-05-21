@@ -1,0 +1,132 @@
+@model IEnumerable<Company>
+@{
+    ViewData["Title"] = "Verify Recruiters";
+}
+<div class="container py-5 mt-4">
+    <div class="glass-card p-5 animate-fade-in">
+        
+        <h2 class="mb-1 fw-bold"><i class="fa-solid fa-building-shield text-primary me-3"></i>Recruiters Verification</h2>
+        <p class="text-muted mb-4">Evaluate registering companies, verify websites/industries, and approve posting rights.</p>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-regular fa-folder-open display-1 text-muted mb-3"></i>
+                <p class="text-muted">No recruiters or companies registered yet.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Company Details</th>
+                            <th>Representative HR</th>
+                            <th>HQ Location</th>
+                            <th>Industry &amp; Web</th>
+                            <th>Verification Status</th>
+                            <th>Evaluation Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var comp in Model)
+                        {
+                            <tr id="company-row-@comp.Id">
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        @if (!string.IsNullOrEmpty(comp.LogoUrl))
+                                        {
+                                            <img src="@comp.LogoUrl" alt="logo" class="rounded border" style="width: 44px; height: 44px; object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <div class="bg-primary text-white rounded d-flex align-items-center justify-content-center fw-bold" style="width: 44px; height: 44px;">
+                                                @comp.Name[0]
+                                            </div>
+                                        }
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">@comp.Name</h6>
+                                            <span class="text-muted small">Founded @comp.FoundedYear &bull; @comp.CompanySize size</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <h6 class="mb-0 fw-bold">@comp.User.FullName</h6>
+                                    <span class="text-muted small">@comp.User.Email</span>
+                                </td>
+                                <td>@comp.Location</td>
+                                <td>
+                                    <div class="small">@comp.Industry</div>
+                                    @if (!string.IsNullOrEmpty(comp.Website))
+                                    {
+                                        <a href="@comp.Website" target="_blank" class="small text-decoration-none">@comp.Website</a>
+                                    }
+                                </td>
+                                <td>
+                                    @if (comp.IsApproved)
+                                    {
+                                        <span class="badge bg-success-subtle text-success border" id="approval-badge-@comp.Id">Approved</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning border" id="approval-badge-@comp.Id">Awaiting Verification</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2" id="action-container-@comp.Id">
+                                        @if (!comp.IsApproved)
+                                        {
+                                            <button class="btn btn-sm btn-success btn-eval-company" data-company-id="@comp.Id" data-approve="true"><i class="fa-solid fa-check me-1"></i>Approve</button>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn-sm btn-outline-danger btn-eval-company" data-company-id="@comp.Id" data-approve="false"><i class="fa-solid fa-xmark me-1"></i>Revoke</button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Event delegation for dynamically changed action buttons
+            document.querySelector('table').addEventListener('click', function(e) {
+                const target = e.target.closest('.btn-eval-company');
+                if (!target) return;
+
+                const compId = target.getAttribute('data-company-id');
+                const approveVal = target.getAttribute('data-approve') === 'true';
+
+                fetch(`/Admin/ApproveRecruiter?id=${compId}&approve=${approveVal}`, {
+                    method: 'POST'
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        const badge = document.getElementById(`approval-badge-${compId}`);
+                        const container = document.getElementById(`action-container-${compId}`);
+                        
+                        if (approveVal) {
+                            badge.className = 'badge bg-success-subtle text-success border';
+                            badge.textContent = 'Approved';
+                            container.innerHTML = `<button class="btn btn-sm btn-outline-danger btn-eval-company" data-company-id="${compId}" data-approve="false"><i class="fa-solid fa-xmark me-1"></i>Revoke</button>`;
+                        } else {
+                            badge.className = 'badge bg-warning-subtle text-warning border';
+                            badge.textContent = 'Awaiting Verification';
+                            container.innerHTML = `<button class="btn btn-sm btn-success btn-eval-company" data-company-id="${compId}" data-approve="true"><i class="fa-solid fa-check me-1"></i>Approve</button>`;
+                        }
+                    }
+                })
+                .catch(err => console.error("Error evaluating company", err));
+            });
+        });
+    </script>
+}

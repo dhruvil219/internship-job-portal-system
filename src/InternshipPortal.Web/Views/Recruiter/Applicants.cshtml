@@ -1,0 +1,228 @@
+@model IEnumerable<Application>
+@{
+    ViewData["Title"] = "Manage Applicants";
+    var companyJobs = ViewBag.CompanyJobs as IEnumerable<Job> ?? new List<Job>();
+    var selectedJobId = ViewBag.SelectedJobId as int?;
+}
+<div class="container py-5 mt-4">
+    <div class="glass-card p-5 animate-fade-in">
+        
+        <div class="row g-4 align-items-center mb-4 pb-3 border-bottom">
+            <div class="col-md-6">
+                <h2 class="mb-0 fw-bold"><i class="fa-solid fa-users text-primary me-3"></i>Manage Applicants</h2>
+                <p class="text-muted mb-0">Evaluate candidates, download resume PDFs, and schedule interviews</p>
+            </div>
+            
+            <!-- Job Filtering Dropdown Selector -->
+            <div class="col-md-6 text-md-end">
+                <form method="get" class="d-inline-block">
+                    <label class="form-label text-muted small me-2">Filter by posting:</label>
+                    <select name="jobId" class="form-select form-select-sm d-inline-block w-auto" onchange="this.form.submit()">
+                        <option value="">All Job Listings</option>
+                        @foreach (var job in companyJobs)
+                        {
+                            <option value="@job.Id" selected="@(job.Id == selectedJobId)">@job.Title</option>
+                        }
+                    </select>
+                </form>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-regular fa-user display-1 text-muted mb-3"></i>
+                <h4 class="text-muted">No Applications Received</h4>
+                <p class="text-muted">Applications submitted by students will appear in this list.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Applicant</th>
+                            <th>Applied Job</th>
+                            <th>Applied Date</th>
+                            <th>Live Status</th>
+                            <th>Cover Pitch</th>
+                            <th>Evaluate Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var app in Model)
+                        {
+                            <tr id="app-row-@app.Id">
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        @if (!string.IsNullOrEmpty(app.User.ProfilePictureUrl))
+                                        {
+                                            <img src="@app.User.ProfilePictureUrl" class="rounded-circle border" style="width: 40px; height: 40px; object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">
+                                                @app.User.FirstName[0]
+                                            </div>
+                                        }
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">@app.User.FullName</h6>
+                                            <span class="text-muted small">@app.User.Email</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <h6 class="mb-0 text-truncate" style="max-width: 150px;">@app.Job.Title</h6>
+                                    <span class="text-muted small">@app.Job.Category</span>
+                                </td>
+                                <td class="small">@app.AppliedAt.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    <span class="badge" id="status-badge-@app.Id">
+                                        @if (app.Status == ApplicationStatus.Pending)
+                                        {
+                                            <span class="badge bg-warning-subtle text-warning border px-2.5 py-1.5 rounded">Pending</span>
+                                        }
+                                        else if (app.Status == ApplicationStatus.Reviewed)
+                                        {
+                                            <span class="badge bg-secondary-subtle text-secondary border px-2.5 py-1.5 rounded">Reviewed</span>
+                                        }
+                                        else if (app.Status == ApplicationStatus.Shortlisted)
+                                        {
+                                            <span class="badge bg-info-subtle text-info border px-2.5 py-1.5 rounded">Shortlisted</span>
+                                        }
+                                        else if (app.Status == ApplicationStatus.InterviewScheduled)
+                                        {
+                                            <span class="badge bg-primary-subtle text-primary border px-2.5 py-1.5 rounded">Interview</span>
+                                        }
+                                        else if (app.Status == ApplicationStatus.Accepted)
+                                        {
+                                            <span class="badge bg-success-subtle text-success border px-2.5 py-1.5 rounded">Accepted</span>
+                                        }
+                                        else if (app.Status == ApplicationStatus.Rejected)
+                                        {
+                                            <span class="badge bg-danger-subtle text-danger border px-2.5 py-1.5 rounded">Rejected</span>
+                                        }
+                                    </span>
+                                </td>
+                                <td class="small text-muted" style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    @app.CoverLetter
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        @if (!string.IsNullOrEmpty(app.ResumeUrl))
+                                        {
+                                            <a href="@app.ResumeUrl" target="_blank" class="btn btn-sm btn-light border" title="Review CV"><i class="fa-regular fa-file-pdf"></i></a>
+                                        }
+                                        <button class="btn btn-sm btn-primary btn-evaluate" data-app-id="@app.Id" data-applicant="@app.User.FullName" data-notes="@app.RecruiterNotes" data-status="@((int)app.Status)" data-bs-toggle="modal" data-bs-target="#evaluateModal">Evaluate</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Evaluation Modal Overlay -->
+<div class="modal fade" id="evaluateModal" tabindex="-1" aria-labelledby="evaluateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title fw-bold" id="evaluateModalLabel">Evaluate Applicant</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <form id="evaluationForm">
+                <input type="hidden" name="ApplicationId" id="modalAppId" />
+                
+                <div class="modal-body py-4">
+                    <h6 class="mb-3 text-muted small">Candidate: <strong class="text-dark" id="modalApplicantName">Dhruvil Shah</strong></h6>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Application Decision Status</label>
+                        <select class="form-select" name="Status" id="modalStatusSelect">
+                            <option value="1">Mark as Reviewed</option>
+                            <option value="2">Shortlist Candidate</option>
+                            <option value="3">Schedule Interview</option>
+                            <option value="4">Accept Application (Send Offer)</option>
+                            <option value="5">Reject Application</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted small">Feedback / Recruiter Notes (Optional)</label>
+                        <textarea class="form-control" name="RecruiterNotes" id="modalNotesText" rows="4" placeholder="Feedback notes regarding schedule, experience metrics, next rounds..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="modal-footer border-top-0 pt-0">
+                    <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary px-4" id="btnSubmitEvaluation">Save Evaluation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const evalButtons = document.querySelectorAll('.btn-evaluate');
+            const evalModal = new bootstrap.Modal(document.getElementById('evaluateModal'));
+            
+            evalButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.getElementById('modalAppId').value = this.getAttribute('data-app-id');
+                    document.getElementById('modalApplicantName').textContent = this.getAttribute('data-applicant');
+                    document.getElementById('modalStatusSelect').value = this.getAttribute('data-status');
+                    document.getElementById('modalNotesText').value = this.getAttribute('data-notes') || '';
+                });
+            });
+
+            document.getElementById('evaluationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const appId = document.getElementById('modalAppId').value;
+                const statusVal = document.getElementById('modalStatusSelect').value;
+                const notesVal = document.getElementById('modalNotesText').value;
+
+                fetch('/Recruiter/UpdateApplicationStatus', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: `ApplicationId=${appId}&Status=${statusVal}&RecruiterNotes=${encodeURIComponent(notesVal)}`
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        evalModal.hide();
+                        
+                        // Update status badge on row
+                        const badgeContainer = document.getElementById(`status-badge-${appId}`);
+                        let badgeHtml = '';
+                        
+                        switch(statusVal) {
+                            case "1": badgeHtml = '<span class="badge bg-secondary-subtle text-secondary border px-2.5 py-1.5 rounded">Reviewed</span>'; break;
+                            case "2": badgeHtml = '<span class="badge bg-info-subtle text-info border px-2.5 py-1.5 rounded">Shortlisted</span>'; break;
+                            case "3": badgeHtml = '<span class="badge bg-primary-subtle text-primary border px-2.5 py-1.5 rounded">Interview</span>'; break;
+                            case "4": badgeHtml = '<span class="badge bg-success-subtle text-success border px-2.5 py-1.5 rounded">Accepted</span>'; break;
+                            case "5": badgeHtml = '<span class="badge bg-danger-subtle text-danger border px-2.5 py-1.5 rounded">Rejected</span>'; break;
+                        }
+                        
+                        badgeContainer.innerHTML = badgeHtml;
+                        
+                        // Update notes on button attributes
+                        const evalBtn = document.querySelector(`.btn-evaluate[data-app-id="${appId}"]`);
+                        evalBtn.setAttribute('data-status', statusVal);
+                        evalBtn.setAttribute('data-notes', notesVal);
+                    }
+                })
+                .catch(err => console.error("Error updating application status", err));
+            });
+        });
+    </script>
+}

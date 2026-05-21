@@ -1,0 +1,176 @@
+@model StudentDashboardDto
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<div class="container py-5 mt-4 animate-fade-in">
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <h2 class="mb-1">Welcome, @Model.Profile?.FullName!</h2>
+            <p class="text-muted">Track your applications, update your resume, and discover opportunities.</p>
+        </div>
+    </div>
+
+    <!-- Stats counters Grid -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.TotalApplications</h3>
+                    <span class="text-muted small">Total Applications</span>
+                </div>
+                <div class="stat-icon icon-primary"><i class="fa-solid fa-paper-plane"></i></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.PendingApplications</h3>
+                    <span class="text-muted small">Under Review</span>
+                </div>
+                <div class="stat-icon text-warning bg-warning-subtle"><i class="fa-regular fa-clock"></i></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.ShortlistedApplications</h3>
+                    <span class="text-muted small">Shortlisted</span>
+                </div>
+                <div class="stat-icon text-info bg-info-subtle"><i class="fa-solid fa-clipboard-question"></i></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.AcceptedApplications</h3>
+                    <span class="text-muted small">Accepted Offers</span>
+                </div>
+                <div class="stat-icon icon-secondary"><i class="fa-solid fa-award"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Recent Applications tracking -->
+        <div class="col-lg-8">
+            <div class="glass-card p-4 h-100">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h5 class="mb-0 fw-bold">Recent Applications</h5>
+                    <a asp-action="Applications" class="text-decoration-none small">View All</a>
+                </div>
+
+                @if (!Model.RecentApplications.Any())
+                {
+                    <div class="text-center py-5">
+                        <i class="fa-regular fa-folder-open text-muted fs-1 mb-3"></i>
+                        <p class="text-muted mb-0">You haven't applied for any jobs yet.</p>
+                        <a asp-controller="Jobs" asp-action="Index" class="btn btn-primary btn-sm mt-3">Browse Opportunities</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr class="text-muted small">
+                                    <th>Job Role</th>
+                                    <th>Company</th>
+                                    <th>Date Applied</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var app in Model.RecentApplications)
+                                {
+                                    <tr>
+                                        <td><a asp-controller="Jobs" asp-action="Details" asp-route-id="@app.JobId" class="text-decoration-none text-dark fw-bold">@app.JobTitle</a></td>
+                                        <td>@app.CompanyName</td>
+                                        <td>@app.AppliedAt.ToString("MMM dd, yyyy")</td>
+                                        <td>
+                                            @if (app.Status == ApplicationStatus.Pending)
+                                            {
+                                                <span class="badge bg-warning-subtle text-warning border px-2.5 py-1.5 rounded">Pending</span>
+                                            }
+                                            else if (app.Status == ApplicationStatus.Shortlisted)
+                                            {
+                                                <span class="badge bg-info-subtle text-info border px-2.5 py-1.5 rounded">Shortlisted</span>
+                                            }
+                                            else if (app.Status == ApplicationStatus.Accepted)
+                                            {
+                                                <span class="badge bg-success-subtle text-success border px-2.5 py-1.5 rounded">Accepted</span>
+                                            }
+                                            else if (app.Status == ApplicationStatus.Rejected)
+                                            {
+                                                <span class="badge bg-danger-subtle text-danger border px-2.5 py-1.5 rounded">Rejected</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-light text-muted border px-2.5 py-1.5 rounded">@app.Status</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Right: Profile Completion indicator / Recommended roles -->
+        <div class="col-lg-4">
+            <div class="glass-card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Quick Profile View</h5>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    @if (Model.Profile != null && !string.IsNullOrEmpty(Model.Profile.ProfilePictureUrl))
+                    {
+                        <img src="@Model.Profile.ProfilePictureUrl" class="rounded-circle border" style="width: 56px; height: 56px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold fs-4" style="width: 56px; height: 56px;">
+                            @Model.Profile?.FullName?[0]
+                        </div>
+                    }
+                    <div>
+                        <h6 class="mb-0 fw-bold">@Model.Profile?.FullName</h6>
+                        <span class="text-muted small">@Model.Profile?.Headline</span>
+                    </div>
+                </div>
+
+                <div class="text-muted small mb-3">
+                    <div><i class="fa-solid fa-graduation-cap me-2 text-muted"></i>@Model.Profile?.University</div>
+                    <div class="mt-1"><i class="fa-regular fa-file-pdf me-2 text-muted"></i>
+                        @if (!string.IsNullOrEmpty(Model.Profile?.ResumeFileName))
+                        {
+                            <span class="text-success">Resume Uploaded</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Resume Missing</span>
+                        }
+                    </div>
+                </div>
+                <a asp-action="Profile" class="btn btn-outline-primary btn-sm w-100 py-2">Update Profile &amp; Resume</a>
+            </div>
+
+            <!-- Recommended Jobs -->
+            <div class="glass-card p-4">
+                <h5 class="fw-bold mb-3">Recommended For You</h5>
+                <div class="d-flex flex-column gap-3">
+                    @foreach (var rJob in Model.RecommendedJobs)
+                    {
+                        <div class="border-bottom pb-2">
+                            <h6 class="mb-1"><a asp-controller="Jobs" asp-action="Details" asp-route-id="@rJob.Id" class="text-decoration-none text-dark fw-bold">@rJob.Title</a></h6>
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span>@rJob.CompanyName</span>
+                                <span>@rJob.Location</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

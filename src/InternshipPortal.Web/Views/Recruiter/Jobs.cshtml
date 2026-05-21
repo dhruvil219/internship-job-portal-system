@@ -1,0 +1,130 @@
+@model IEnumerable<Job>
+@{
+    ViewData["Title"] = "My Job Openings";
+}
+<div class="container py-5 mt-4">
+    <div class="glass-card p-5 animate-fade-in">
+        
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h2 class="mb-0 fw-bold"><i class="fa-solid fa-briefcase text-primary me-3"></i>My Job Postings</h2>
+                <p class="text-muted mb-0">View, update, or deactivate opportunities posted by your company.</p>
+            </div>
+            <a asp-action="PostJob" class="btn btn-primary"><i class="fa-solid fa-plus me-2"></i>Post New Job</a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-regular fa-folder-open display-1 text-muted mb-3"></i>
+                <h4 class="text-muted">No Job Openings Posted</h4>
+                <p class="text-muted">Start publishing listings to attract student candidates.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Role Title</th>
+                            <th>Job Type</th>
+                            <th>Location</th>
+                            <th>Views</th>
+                            <th>Applicants</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var job in Model)
+                        {
+                            <tr id="job-row-@job.Id">
+                                <td>
+                                    <h6 class="mb-0 fw-bold"><a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id" class="text-decoration-none text-dark">@job.Title</a></h6>
+                                    <span class="text-muted small">@job.Category</span>
+                                </td>
+                                <td>
+                                    @if (job.JobType == JobType.Internship)
+                                    {
+                                        <span class="badge badge-internship">Internship</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-fulltime">Full-Time</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (job.IsRemote)
+                                    {
+                                        <span class="text-success small"><i class="fa-solid fa-laptop-house me-1"></i>Remote</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="small">@job.Location</span>
+                                    }
+                                </td>
+                                <td>@job.ViewCount</td>
+                                <td>
+                                    <a asp-action="Applicants" asp-route-jobId="@job.Id" class="badge bg-primary-light text-primary text-decoration-none px-3 py-1.5 fs-6">
+                                        @job.Applications.Count Candidates
+                                    </a>
+                                </td>
+                                <td class="small @(job.ApplicationDeadline < DateTime.UtcNow ? "text-danger" : "")">
+                                    @job.ApplicationDeadline?.ToString("MMM dd, yyyy")
+                                </td>
+                                <td>
+                                    @if (job.IsActive)
+                                    {
+                                        <span class="badge bg-success-subtle text-success border" id="status-badge-@job.Id">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger border" id="status-badge-@job.Id">Inactive</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a asp-action="EditJob" asp-route-id="@job.Id" class="btn btn-sm btn-light border" title="Edit Post"><i class="fa-solid fa-pen"></i></a>
+                                        @if (job.IsActive)
+                                        {
+                                            <button class="btn btn-sm btn-outline-danger btn-deactivate-job" data-job-id="@job.Id" title="Deactivate Job"><i class="fa-solid fa-ban"></i></button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deactiveButtons = document.querySelectorAll('.btn-deactivate-job');
+            deactiveButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const jobId = this.getAttribute('data-job-id');
+                    if (confirm("Are you sure you want to deactivate this job opening? Candidates won't be able to apply anymore.")) {
+                        fetch(`/Recruiter/DeleteJob?id=${jobId}`, {
+                            method: 'POST'
+                        })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.success) {
+                                document.getElementById(`status-badge-${jobId}`).className = 'badge bg-danger-subtle text-danger border';
+                                document.getElementById(`status-badge-${jobId}`).textContent = 'Inactive';
+                                this.remove(); // Remove button
+                            }
+                        })
+                        .catch(err => console.error("Error deactivating job", err));
+                    }
+                });
+            });
+        });
+    </script>
+}

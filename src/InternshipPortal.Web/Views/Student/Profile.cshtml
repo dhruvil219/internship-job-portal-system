@@ -1,0 +1,148 @@
+@model UpdateStudentProfileDto
+@{
+    ViewData["Title"] = "My Profile";
+    var profile = ViewBag.Profile as StudentProfile;
+}
+
+<div class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="glass-card p-5 animate-fade-in">
+                
+                <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
+                    <div>
+                        <h2 class="mb-0 fw-bold"><i class="fa-regular fa-user text-primary me-3"></i>Manage Profile</h2>
+                        <p class="text-muted mb-0">Update educational attributes, bio summary, and resume documents</p>
+                    </div>
+                </div>
+
+                <form asp-action="Profile" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                    <!-- Profile Header Section -->
+                    <div class="row g-4 align-items-center mb-4">
+                        <div class="col-auto">
+                            @if (profile?.User?.ProfilePictureUrl != null)
+                            {
+                                <img src="@profile.User.ProfilePictureUrl" class="rounded-circle border" style="width: 96px; height: 96px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold fs-1" style="width: 96px; height: 96px;">
+                                    @profile?.User?.FullName?[0]
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Update Profile Picture</label>
+                            <input type="file" name="profilePicture" class="form-control form-control-sm" accept="image/*" />
+                        </div>
+                    </div>
+
+                    <!-- Personal Information Block -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Headline" class="form-label text-muted small">Headline</label>
+                            <input asp-for="Headline" class="form-control" placeholder="e.g. Aspiring Backend Developer | GTU B.Tech" />
+                            <span asp-validation-for="Headline" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Location" class="form-label text-muted small">Current Location</label>
+                            <input asp-for="Location" class="form-control" placeholder="e.g. Ahmedabad, India" />
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Bio" class="form-label text-muted small">Professional Bio</label>
+                        <textarea asp-for="Bio" class="form-control" rows="4" placeholder="Briefly describe your goals, passion, and technology preferences..."></textarea>
+                    </div>
+
+                    <!-- Education Parameters -->
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-graduation-cap text-primary me-2"></i>Education details</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label asp-for="University" class="form-label text-muted small">University Name</label>
+                            <input asp-for="University" class="form-control" placeholder="Gujarat Technological University" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Degree" class="form-label text-muted small">Degree Title</label>
+                            <input asp-for="Degree" class="form-control" placeholder="B.Tech" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="FieldOfStudy" class="form-label text-muted small">Field of Study</label>
+                            <input asp-for="FieldOfStudy" class="form-control" placeholder="Computer Engineering" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="GraduationYear" class="form-label text-muted small">Graduation Year</label>
+                            <input asp-for="GraduationYear" type="number" class="form-control" placeholder="2027" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CGPA" class="form-label text-muted small">CGPA / Percentage</label>
+                            <input asp-for="CGPA" type="number" step="0.01" class="form-control" placeholder="8.50" />
+                        </div>
+                    </div>
+
+                    <!-- Links / Portfolios -->
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-link text-primary me-2"></i>Web Profiles &amp; Portfolio</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label asp-for="LinkedInUrl" class="form-label text-muted small">LinkedIn URL</label>
+                            <input asp-for="LinkedInUrl" class="form-control" placeholder="https://linkedin.com/in/username" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="GitHubUrl" class="form-label text-muted small">GitHub URL</label>
+                            <input asp-for="GitHubUrl" class="form-control" placeholder="https://github.com/username" />
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="PortfolioUrl" class="form-label text-muted small">Portfolio website</label>
+                            <input asp-for="PortfolioUrl" class="form-control" placeholder="https://portfolio.me" />
+                        </div>
+                    </div>
+
+                    <!-- Upload CV/Resume files -->
+                    <h5 class="fw-bold mb-3"><i class="fa-regular fa-file-pdf text-primary me-2"></i>Upload PDF Resume</h5>
+                    <div class="glass-card p-4 bg-light border-dashed mb-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <label class="form-label text-muted small">Resume File (PDF/DOCX max 10MB)</label>
+                                <input type="file" name="resumeFile" class="form-control form-control-sm" accept=".pdf,.doc,.docx" />
+                            </div>
+                            <div class="col-md-4 mt-3 mt-md-0 text-center">
+                                @if (profile?.Resume != null)
+                                {
+                                    <div class="text-success"><i class="fa-solid fa-circle-check fs-4 mb-1"></i></div>
+                                    <span class="small d-block text-truncate">@profile.Resume.FileName</span>
+                                    <a href="@profile.Resume.FilePath" target="_blank" class="small text-decoration-none">View Current Resume</a>
+                                }
+                                else
+                                {
+                                    <div class="text-danger"><i class="fa-solid fa-circle-exclamation fs-4 mb-1"></i></div>
+                                    <span class="small d-block text-muted">No resume uploaded. Upload a resume to apply.</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills select grid -->
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-code text-primary me-2"></i>Select Your Skills</h5>
+                    <div class="border rounded p-3 mb-4 bg-light" style="max-height: 200px; overflow-y: auto;">
+                        <div class="row g-2">
+                            @foreach (var skill in ViewBag.AllSkills as IEnumerable<Skill>)
+                            {
+                                <div class="col-md-4 col-sm-6">
+                                    <div class="form-check">
+                                        <input type="checkbox" name="SkillIds" class="form-check-input" id="skill-chk-@skill.Id" value="@skill.Id" checked="@(Model.SkillIds?.Contains(skill.Id) == true)" />
+                                        <label class="form-check-label small" for="skill-chk-@skill.Id">@skill.Name</label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary px-5 py-2.5"><i class="fa-regular fa-floppy-disk me-2"></i>Save Profile Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
