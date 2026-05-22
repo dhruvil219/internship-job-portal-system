@@ -5831,3 +5831,417 @@ WHERE "c"."IsApproved"
 2026-05-22 02:09:15.485 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.HomeController.Index (InternshipPortal.Web)'
 2026-05-22 02:09:15.486 +05:30 [INF] HTTP GET / responded 200 in 152.4954 ms
 2026-05-22 02:09:15.487 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/ - 200 null text/html; charset=utf-8 183.0083ms
+2026-05-22 16:17:43.778 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/Auth/Login - null null
+2026-05-22 16:17:43.795 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.AuthController.Login (InternshipPortal.Web)'
+2026-05-22 16:17:43.809 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(System.String) on controller InternshipPortal.Web.Controllers.AuthController (InternshipPortal.Web).
+2026-05-22 16:17:43.849 +05:30 [INF] Executing ViewResult, running view Login.
+2026-05-22 16:17:43.871 +05:30 [INF] Executed ViewResult - view Login executed in 23.0888ms.
+2026-05-22 16:17:43.871 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.AuthController.Login (InternshipPortal.Web) in 61.5903ms
+2026-05-22 16:17:43.871 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.AuthController.Login (InternshipPortal.Web)'
+2026-05-22 16:17:43.871 +05:30 [INF] HTTP GET /Auth/Login responded 200 in 76.1280 ms
+2026-05-22 16:17:43.871 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/Auth/Login - 200 null text/html; charset=utf-8 93.9468ms
+2026-05-22 16:17:43.887 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/css/site.css?v=AfOSALNiydRO17Fkox6PlTt6zxKVQ-LvKUQXMGdIjhY - null null
+2026-05-22 16:17:43.892 +05:30 [INF] The file /css/site.css was not modified
+2026-05-22 16:17:43.893 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/css/site.css?v=AfOSALNiydRO17Fkox6PlTt6zxKVQ-LvKUQXMGdIjhY - 304 null text/css 5.5121ms
+2026-05-22 16:18:05.762 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/Auth/Login - application/x-www-form-urlencoded 255
+2026-05-22 16:18:05.769 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.AuthController.Login (InternshipPortal.Web)'
+2026-05-22 16:18:05.779 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(InternshipPortal.Core.DTOs.LoginDto, System.String) on controller InternshipPortal.Web.Controllers.AuthController (InternshipPortal.Web).
+2026-05-22 16:18:05.797 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?' (Size = 26)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."AccessFailedCount", "a"."ConcurrencyStamp", "a"."CreatedAt", "a"."Email", "a"."EmailConfirmed", "a"."FirstName", "a"."IsActive", "a"."LastLoginAt", "a"."LastName", "a"."LockoutEnabled", "a"."LockoutEnd", "a"."NormalizedEmail", "a"."NormalizedUserName", "a"."PasswordHash", "a"."PhoneNumber", "a"."PhoneNumberConfirmed", "a"."ProfilePictureUrl", "a"."SecurityStamp", "a"."TwoFactorEnabled", "a"."UserName"
+FROM "AspNetUsers" AS "a"
+WHERE "a"."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-22 16:18:05.853 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__user_Id_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."ClaimType", "a"."ClaimValue", "a"."UserId"
+FROM "AspNetUserClaims" AS "a"
+WHERE "a"."UserId" = @__user_Id_0
+2026-05-22 16:18:05.856 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."Name"
+FROM "AspNetUserRoles" AS "a"
+INNER JOIN "AspNetRoles" AS "a0" ON "a"."RoleId" = "a0"."Id"
+WHERE "a"."UserId" = @__userId_0
+2026-05-22 16:18:05.857 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?' (Size = 5)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."ConcurrencyStamp", "a"."Name", "a"."NormalizedName"
+FROM "AspNetRoles" AS "a"
+WHERE "a"."NormalizedName" = @__normalizedName_0
+LIMIT 1
+2026-05-22 16:18:05.859 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."ClaimType", "a"."ClaimValue"
+FROM "AspNetRoleClaims" AS "a"
+WHERE "a"."RoleId" = @__role_Id_0
+2026-05-22 16:18:05.860 +05:30 [INF] AuthenticationScheme: Identity.Application signed in.
+2026-05-22 16:18:05.862 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedUserName_0='?' (Size = 26)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."AccessFailedCount", "a"."ConcurrencyStamp", "a"."CreatedAt", "a"."Email", "a"."EmailConfirmed", "a"."FirstName", "a"."IsActive", "a"."LastLoginAt", "a"."LastName", "a"."LockoutEnabled", "a"."LockoutEnd", "a"."NormalizedEmail", "a"."NormalizedUserName", "a"."PasswordHash", "a"."PhoneNumber", "a"."PhoneNumberConfirmed", "a"."ProfilePictureUrl", "a"."SecurityStamp", "a"."TwoFactorEnabled", "a"."UserName"
+FROM "AspNetUsers" AS "a"
+WHERE "a"."NormalizedUserName" = @__normalizedUserName_0
+LIMIT 1
+2026-05-22 16:18:05.862 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedEmail_0='?' (Size = 26)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."AccessFailedCount", "a"."ConcurrencyStamp", "a"."CreatedAt", "a"."Email", "a"."EmailConfirmed", "a"."FirstName", "a"."IsActive", "a"."LastLoginAt", "a"."LastName", "a"."LockoutEnabled", "a"."LockoutEnd", "a"."NormalizedEmail", "a"."NormalizedUserName", "a"."PasswordHash", "a"."PhoneNumber", "a"."PhoneNumberConfirmed", "a"."ProfilePictureUrl", "a"."SecurityStamp", "a"."TwoFactorEnabled", "a"."UserName"
+FROM "AspNetUsers" AS "a"
+WHERE "a"."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-22 16:18:05.888 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@p20='?' (Size = 36), @p0='?' (DbType = Int32), @p1='?' (Size = 36), @p21='?' (Size = 36), @p2='?' (DbType = DateTime), @p3='?' (Size = 26), @p4='?' (DbType = Boolean), @p5='?' (Size = 6), @p6='?' (DbType = Boolean), @p7='?' (DbType = DateTime), @p8='?' (Size = 5), @p9='?' (DbType = Boolean), @p10='?' (DbType = DateTimeOffset), @p11='?' (Size = 26), @p12='?' (Size = 26), @p13='?' (Size = 84), @p14='?', @p15='?' (DbType = Boolean), @p16='?', @p17='?' (Size = 32), @p18='?' (DbType = Boolean), @p19='?' (Size = 26)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "AspNetUsers" SET "AccessFailedCount" = @p0, "ConcurrencyStamp" = @p1, "CreatedAt" = @p2, "Email" = @p3, "EmailConfirmed" = @p4, "FirstName" = @p5, "IsActive" = @p6, "LastLoginAt" = @p7, "LastName" = @p8, "LockoutEnabled" = @p9, "LockoutEnd" = @p10, "NormalizedEmail" = @p11, "NormalizedUserName" = @p12, "PasswordHash" = @p13, "PhoneNumber" = @p14, "PhoneNumberConfirmed" = @p15, "ProfilePictureUrl" = @p16, "SecurityStamp" = @p17, "TwoFactorEnabled" = @p18, "UserName" = @p19
+WHERE "Id" = @p20 AND "ConcurrencyStamp" = @p21
+RETURNING 1;
+2026-05-22 16:18:05.893 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."Name"
+FROM "AspNetUserRoles" AS "a"
+INNER JOIN "AspNetRoles" AS "a0" ON "a"."RoleId" = "a0"."Id"
+WHERE "a"."UserId" = @__userId_0
+2026-05-22 16:18:05.899 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."Name"
+FROM "AspNetUserRoles" AS "a"
+INNER JOIN "AspNetRoles" AS "a0" ON "a"."RoleId" = "a0"."Id"
+WHERE "a"."UserId" = @__userId_0
+2026-05-22 16:18:05.908 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedEmail_0='?' (Size = 26)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."AccessFailedCount", "a"."ConcurrencyStamp", "a"."CreatedAt", "a"."Email", "a"."EmailConfirmed", "a"."FirstName", "a"."IsActive", "a"."LastLoginAt", "a"."LastName", "a"."LockoutEnabled", "a"."LockoutEnd", "a"."NormalizedEmail", "a"."NormalizedUserName", "a"."PasswordHash", "a"."PhoneNumber", "a"."PhoneNumberConfirmed", "a"."ProfilePictureUrl", "a"."SecurityStamp", "a"."TwoFactorEnabled", "a"."UserName"
+FROM "AspNetUsers" AS "a"
+WHERE "a"."NormalizedEmail" = @__normalizedEmail_0
+LIMIT 2
+2026-05-22 16:18:05.924 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@p0='?' (Size = 5), @p1='?' (DbType = DateTime), @p2='?' (Size = 14), @p3='?' (DbType = Int32), @p4='?', @p5='?', @p6='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "ActivityLogs" ("Action", "CreatedAt", "Description", "EntityId", "EntityType", "IpAddress", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+RETURNING "Id";
+2026-05-22 16:18:05.929 +05:30 [INF] Executing RedirectResult, redirecting to /Admin/Dashboard.
+2026-05-22 16:18:05.929 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.AuthController.Login (InternshipPortal.Web) in 149.3382ms
+2026-05-22 16:18:05.929 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.AuthController.Login (InternshipPortal.Web)'
+2026-05-22 16:18:05.929 +05:30 [INF] HTTP POST /Auth/Login responded 302 in 160.3354 ms
+2026-05-22 16:18:05.929 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/Auth/Login - 302 0 null 167.3372ms
+2026-05-22 16:18:05.930 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/Admin/Dashboard - null null
+2026-05-22 16:18:05.932 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.AdminController.Dashboard (InternshipPortal.Web)'
+2026-05-22 16:18:05.934 +05:30 [INF] Route matched with {action = "Dashboard", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Dashboard() on controller InternshipPortal.Web.Controllers.AdminController (InternshipPortal.Web).
+2026-05-22 16:18:05.938 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "AspNetUsers" AS "a"
+2026-05-22 16:18:05.940 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."ConcurrencyStamp", "a"."Name", "a"."NormalizedName"
+FROM "AspNetRoles" AS "a"
+WHERE "a"."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-22 16:18:05.943 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."Id", "a0"."AccessFailedCount", "a0"."ConcurrencyStamp", "a0"."CreatedAt", "a0"."Email", "a0"."EmailConfirmed", "a0"."FirstName", "a0"."IsActive", "a0"."LastLoginAt", "a0"."LastName", "a0"."LockoutEnabled", "a0"."LockoutEnd", "a0"."NormalizedEmail", "a0"."NormalizedUserName", "a0"."PasswordHash", "a0"."PhoneNumber", "a0"."PhoneNumberConfirmed", "a0"."ProfilePictureUrl", "a0"."SecurityStamp", "a0"."TwoFactorEnabled", "a0"."UserName"
+FROM "AspNetUserRoles" AS "a"
+INNER JOIN "AspNetUsers" AS "a0" ON "a"."UserId" = "a0"."Id"
+WHERE "a"."RoleId" = @__role_Id_0
+2026-05-22 16:18:05.943 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 9)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."ConcurrencyStamp", "a"."Name", "a"."NormalizedName"
+FROM "AspNetRoles" AS "a"
+WHERE "a"."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-22 16:18:05.943 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."Id", "a0"."AccessFailedCount", "a0"."ConcurrencyStamp", "a0"."CreatedAt", "a0"."Email", "a0"."EmailConfirmed", "a0"."FirstName", "a0"."IsActive", "a0"."LastLoginAt", "a0"."LastName", "a0"."LockoutEnabled", "a0"."LockoutEnd", "a0"."NormalizedEmail", "a0"."NormalizedUserName", "a0"."PasswordHash", "a0"."PhoneNumber", "a0"."PhoneNumberConfirmed", "a0"."ProfilePictureUrl", "a0"."SecurityStamp", "a0"."TwoFactorEnabled", "a0"."UserName"
+FROM "AspNetUserRoles" AS "a"
+INNER JOIN "AspNetUsers" AS "a0" ON "a"."UserId" = "a0"."Id"
+WHERE "a"."RoleId" = @__role_Id_0
+2026-05-22 16:18:05.944 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Jobs" AS "j"
+2026-05-22 16:18:05.944 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Jobs" AS "j"
+WHERE "j"."IsActive"
+2026-05-22 16:18:05.945 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Applications" AS "a"
+2026-05-22 16:18:05.946 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Companies" AS "c"
+WHERE NOT ("c"."IsApproved") AND "c"."IsActive"
+2026-05-22 16:18:05.946 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Companies" AS "c"
+WHERE "c"."IsApproved"
+2026-05-22 16:18:05.953 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Status", COUNT(*)
+FROM "Applications" AS "a"
+GROUP BY "a"."Status"
+2026-05-22 16:18:05.957 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__sixMonthsAgo_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."Year", "t"."Month", COUNT(*) AS "Count"
+FROM (
+    SELECT CAST(strftime('%Y', "j"."CreatedAt") AS INTEGER) AS "Year", CAST(strftime('%m', "j"."CreatedAt") AS INTEGER) AS "Month"
+    FROM "Jobs" AS "j"
+    WHERE "j"."CreatedAt" >= @__sixMonthsAgo_0
+) AS "t"
+GROUP BY "t"."Year", "t"."Month"
+2026-05-22 16:18:05.959 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."FirstName" || ' ' || "a0"."LastName" AS "UserName", "t"."Action", "t"."Description", "t"."CreatedAt"
+FROM (
+    SELECT "a"."Action", "a"."CreatedAt", "a"."Description", "a"."UserId"
+    FROM "ActivityLogs" AS "a"
+    ORDER BY "a"."CreatedAt" DESC
+    LIMIT @__p_0
+) AS "t"
+INNER JOIN "AspNetUsers" AS "a0" ON "t"."UserId" = "a0"."Id"
+ORDER BY "t"."CreatedAt" DESC
+2026-05-22 16:18:05.960 +05:30 [INF] Executing ViewResult, running view Dashboard.
+2026-05-22 16:18:05.963 +05:30 [INF] Executed ViewResult - view Dashboard executed in 3.6797ms.
+2026-05-22 16:18:05.963 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.AdminController.Dashboard (InternshipPortal.Web) in 28.9866ms
+2026-05-22 16:18:05.963 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.AdminController.Dashboard (InternshipPortal.Web)'
+2026-05-22 16:18:05.963 +05:30 [INF] HTTP GET /Admin/Dashboard responded 200 in 30.9715 ms
+2026-05-22 16:18:05.963 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/Admin/Dashboard - 200 null text/html; charset=utf-8 33.3847ms
+2026-05-22 16:18:05.980 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/Notifications/GetUnreadCount - null null
+2026-05-22 16:18:05.982 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.NotificationsController.GetUnreadCount (InternshipPortal.Web)'
+2026-05-22 16:18:05.986 +05:30 [INF] Route matched with {action = "GetUnreadCount", controller = "Notifications"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetUnreadCount() on controller InternshipPortal.Web.Controllers.NotificationsController (InternshipPortal.Web).
+2026-05-22 16:18:05.988 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Notifications" AS "n"
+WHERE "n"."UserId" = @__userId_0 AND NOT ("n"."IsRead")
+2026-05-22 16:18:05.989 +05:30 [INF] Executing JsonResult, writing value of type '<>f__AnonymousType2`1[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-22 16:18:06.011 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.NotificationsController.GetUnreadCount (InternshipPortal.Web) in 24.9414ms
+2026-05-22 16:18:06.011 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.NotificationsController.GetUnreadCount (InternshipPortal.Web)'
+2026-05-22 16:18:06.011 +05:30 [INF] HTTP GET /Notifications/GetUnreadCount responded 200 in 28.7564 ms
+2026-05-22 16:18:06.011 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/Notifications/GetUnreadCount - 200 null application/json; charset=utf-8 30.8306ms
+2026-05-22 16:18:12.161 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/Admin/Recruiters - null null
+2026-05-22 16:18:12.179 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.AdminController.Recruiters (InternshipPortal.Web)'
+2026-05-22 16:18:12.185 +05:30 [INF] Route matched with {action = "Recruiters", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Recruiters() on controller InternshipPortal.Web.Controllers.AdminController (InternshipPortal.Web).
+2026-05-22 16:18:12.197 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "c"."Id", "c"."CompanySize", "c"."CreatedAt", "c"."Description", "c"."FoundedYear", "c"."Industry", "c"."IsActive", "c"."IsApproved", "c"."Location", "c"."LogoUrl", "c"."Name", "c"."UpdatedAt", "c"."UserId", "c"."Website", "a"."Id", "a"."AccessFailedCount", "a"."ConcurrencyStamp", "a"."CreatedAt", "a"."Email", "a"."EmailConfirmed", "a"."FirstName", "a"."IsActive", "a"."LastLoginAt", "a"."LastName", "a"."LockoutEnabled", "a"."LockoutEnd", "a"."NormalizedEmail", "a"."NormalizedUserName", "a"."PasswordHash", "a"."PhoneNumber", "a"."PhoneNumberConfirmed", "a"."ProfilePictureUrl", "a"."SecurityStamp", "a"."TwoFactorEnabled", "a"."UserName"
+FROM "Companies" AS "c"
+INNER JOIN "AspNetUsers" AS "a" ON "c"."UserId" = "a"."Id"
+ORDER BY "c"."CreatedAt" DESC
+2026-05-22 16:18:12.201 +05:30 [INF] Executing ViewResult, running view Recruiters.
+2026-05-22 16:18:12.208 +05:30 [INF] Executed ViewResult - view Recruiters executed in 7.243ms.
+2026-05-22 16:18:12.208 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.AdminController.Recruiters (InternshipPortal.Web) in 22.6783ms
+2026-05-22 16:18:12.208 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.AdminController.Recruiters (InternshipPortal.Web)'
+2026-05-22 16:18:12.208 +05:30 [INF] HTTP GET /Admin/Recruiters responded 200 in 28.8717 ms
+2026-05-22 16:18:12.209 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/Admin/Recruiters - 200 null text/html; charset=utf-8 47.5009ms
+2026-05-22 16:18:12.222 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/Notifications/GetUnreadCount - null null
+2026-05-22 16:18:12.224 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.NotificationsController.GetUnreadCount (InternshipPortal.Web)'
+2026-05-22 16:18:12.225 +05:30 [INF] Route matched with {action = "GetUnreadCount", controller = "Notifications"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetUnreadCount() on controller InternshipPortal.Web.Controllers.NotificationsController (InternshipPortal.Web).
+2026-05-22 16:18:12.225 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__userId_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Notifications" AS "n"
+WHERE "n"."UserId" = @__userId_0 AND NOT ("n"."IsRead")
+2026-05-22 16:18:12.226 +05:30 [INF] Executing JsonResult, writing value of type '<>f__AnonymousType2`1[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-05-22 16:18:12.226 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.NotificationsController.GetUnreadCount (InternshipPortal.Web) in 1.1472ms
+2026-05-22 16:18:12.226 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.NotificationsController.GetUnreadCount (InternshipPortal.Web)'
+2026-05-22 16:18:12.226 +05:30 [INF] HTTP GET /Notifications/GetUnreadCount responded 200 in 1.4451 ms
+2026-05-22 16:18:12.226 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/Notifications/GetUnreadCount - 200 null application/json; charset=utf-8 3.8246ms
+2026-05-22 16:18:31.040 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/Admin/Dashboard - null null
+2026-05-22 16:18:31.042 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.AdminController.Dashboard (InternshipPortal.Web)'
+2026-05-22 16:18:31.042 +05:30 [INF] Route matched with {action = "Dashboard", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Dashboard() on controller InternshipPortal.Web.Controllers.AdminController (InternshipPortal.Web).
+2026-05-22 16:18:31.045 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "AspNetUsers" AS "a"
+2026-05-22 16:18:31.046 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."ConcurrencyStamp", "a"."Name", "a"."NormalizedName"
+FROM "AspNetRoles" AS "a"
+WHERE "a"."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-22 16:18:31.047 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."Id", "a0"."AccessFailedCount", "a0"."ConcurrencyStamp", "a0"."CreatedAt", "a0"."Email", "a0"."EmailConfirmed", "a0"."FirstName", "a0"."IsActive", "a0"."LastLoginAt", "a0"."LastName", "a0"."LockoutEnabled", "a0"."LockoutEnd", "a0"."NormalizedEmail", "a0"."NormalizedUserName", "a0"."PasswordHash", "a0"."PhoneNumber", "a0"."PhoneNumberConfirmed", "a0"."ProfilePictureUrl", "a0"."SecurityStamp", "a0"."TwoFactorEnabled", "a0"."UserName"
+FROM "AspNetUserRoles" AS "a"
+INNER JOIN "AspNetUsers" AS "a0" ON "a"."UserId" = "a0"."Id"
+WHERE "a"."RoleId" = @__role_Id_0
+2026-05-22 16:18:31.047 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 9)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."ConcurrencyStamp", "a"."Name", "a"."NormalizedName"
+FROM "AspNetRoles" AS "a"
+WHERE "a"."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-22 16:18:31.048 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."Id", "a0"."AccessFailedCount", "a0"."ConcurrencyStamp", "a0"."CreatedAt", "a0"."Email", "a0"."EmailConfirmed", "a0"."FirstName", "a0"."IsActive", "a0"."LastLoginAt", "a0"."LastName", "a0"."LockoutEnabled", "a0"."LockoutEnd", "a0"."NormalizedEmail", "a0"."NormalizedUserName", "a0"."PasswordHash", "a0"."PhoneNumber", "a0"."PhoneNumberConfirmed", "a0"."ProfilePictureUrl", "a0"."SecurityStamp", "a0"."TwoFactorEnabled", "a0"."UserName"
+FROM "AspNetUserRoles" AS "a"
+INNER JOIN "AspNetUsers" AS "a0" ON "a"."UserId" = "a0"."Id"
+WHERE "a"."RoleId" = @__role_Id_0
+2026-05-22 16:18:31.048 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Jobs" AS "j"
+2026-05-22 16:18:31.048 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Jobs" AS "j"
+WHERE "j"."IsActive"
+2026-05-22 16:18:31.048 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Applications" AS "a"
+2026-05-22 16:18:31.049 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Companies" AS "c"
+WHERE NOT ("c"."IsApproved") AND "c"."IsActive"
+2026-05-22 16:18:31.049 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Companies" AS "c"
+WHERE "c"."IsApproved"
+2026-05-22 16:18:31.049 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Status", COUNT(*)
+FROM "Applications" AS "a"
+GROUP BY "a"."Status"
+2026-05-22 16:18:31.049 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__sixMonthsAgo_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."Year", "t"."Month", COUNT(*) AS "Count"
+FROM (
+    SELECT CAST(strftime('%Y', "j"."CreatedAt") AS INTEGER) AS "Year", CAST(strftime('%m', "j"."CreatedAt") AS INTEGER) AS "Month"
+    FROM "Jobs" AS "j"
+    WHERE "j"."CreatedAt" >= @__sixMonthsAgo_0
+) AS "t"
+GROUP BY "t"."Year", "t"."Month"
+2026-05-22 16:18:31.051 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."FirstName" || ' ' || "a0"."LastName" AS "UserName", "t"."Action", "t"."Description", "t"."CreatedAt"
+FROM (
+    SELECT "a"."Action", "a"."CreatedAt", "a"."Description", "a"."UserId"
+    FROM "ActivityLogs" AS "a"
+    ORDER BY "a"."CreatedAt" DESC
+    LIMIT @__p_0
+) AS "t"
+INNER JOIN "AspNetUsers" AS "a0" ON "t"."UserId" = "a0"."Id"
+ORDER BY "t"."CreatedAt" DESC
+2026-05-22 16:18:31.051 +05:30 [INF] Executing ViewResult, running view Dashboard.
+2026-05-22 16:18:31.053 +05:30 [INF] Executed ViewResult - view Dashboard executed in 2.3623ms.
+2026-05-22 16:18:31.054 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.AdminController.Dashboard (InternshipPortal.Web) in 11.4167ms
+2026-05-22 16:18:31.054 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.AdminController.Dashboard (InternshipPortal.Web)'
+2026-05-22 16:18:31.054 +05:30 [INF] HTTP GET /Admin/Dashboard responded 200 in 12.0135 ms
+2026-05-22 16:18:31.054 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/Admin/Dashboard - 200 null text/html; charset=utf-8 13.7869ms
+2026-05-22 16:18:39.075 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/Auth/Login - null null
+2026-05-22 16:18:39.076 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.AuthController.Login (InternshipPortal.Web)'
+2026-05-22 16:18:39.077 +05:30 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Login(System.String) on controller InternshipPortal.Web.Controllers.AuthController (InternshipPortal.Web).
+2026-05-22 16:18:39.079 +05:30 [INF] Executing RedirectResult, redirecting to /Admin/Dashboard.
+2026-05-22 16:18:39.079 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.AuthController.Login (InternshipPortal.Web) in 2.5272ms
+2026-05-22 16:18:39.079 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.AuthController.Login (InternshipPortal.Web)'
+2026-05-22 16:18:39.079 +05:30 [INF] HTTP GET /Auth/Login responded 302 in 2.8822 ms
+2026-05-22 16:18:39.080 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/Auth/Login - 302 0 null 4.4627ms
+2026-05-22 16:18:39.088 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/Admin/Dashboard - null null
+2026-05-22 16:18:39.089 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.AdminController.Dashboard (InternshipPortal.Web)'
+2026-05-22 16:18:39.090 +05:30 [INF] Route matched with {action = "Dashboard", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Dashboard() on controller InternshipPortal.Web.Controllers.AdminController (InternshipPortal.Web).
+2026-05-22 16:18:39.091 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "AspNetUsers" AS "a"
+2026-05-22 16:18:39.091 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 7)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."ConcurrencyStamp", "a"."Name", "a"."NormalizedName"
+FROM "AspNetRoles" AS "a"
+WHERE "a"."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-22 16:18:39.092 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."Id", "a0"."AccessFailedCount", "a0"."ConcurrencyStamp", "a0"."CreatedAt", "a0"."Email", "a0"."EmailConfirmed", "a0"."FirstName", "a0"."IsActive", "a0"."LastLoginAt", "a0"."LastName", "a0"."LockoutEnabled", "a0"."LockoutEnd", "a0"."NormalizedEmail", "a0"."NormalizedUserName", "a0"."PasswordHash", "a0"."PhoneNumber", "a0"."PhoneNumberConfirmed", "a0"."ProfilePictureUrl", "a0"."SecurityStamp", "a0"."TwoFactorEnabled", "a0"."UserName"
+FROM "AspNetUserRoles" AS "a"
+INNER JOIN "AspNetUsers" AS "a0" ON "a"."UserId" = "a0"."Id"
+WHERE "a"."RoleId" = @__role_Id_0
+2026-05-22 16:18:39.092 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 9)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Id", "a"."ConcurrencyStamp", "a"."Name", "a"."NormalizedName"
+FROM "AspNetRoles" AS "a"
+WHERE "a"."NormalizedName" = @__normalizedRoleName_0
+LIMIT 2
+2026-05-22 16:18:39.093 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 36)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."Id", "a0"."AccessFailedCount", "a0"."ConcurrencyStamp", "a0"."CreatedAt", "a0"."Email", "a0"."EmailConfirmed", "a0"."FirstName", "a0"."IsActive", "a0"."LastLoginAt", "a0"."LastName", "a0"."LockoutEnabled", "a0"."LockoutEnd", "a0"."NormalizedEmail", "a0"."NormalizedUserName", "a0"."PasswordHash", "a0"."PhoneNumber", "a0"."PhoneNumberConfirmed", "a0"."ProfilePictureUrl", "a0"."SecurityStamp", "a0"."TwoFactorEnabled", "a0"."UserName"
+FROM "AspNetUserRoles" AS "a"
+INNER JOIN "AspNetUsers" AS "a0" ON "a"."UserId" = "a0"."Id"
+WHERE "a"."RoleId" = @__role_Id_0
+2026-05-22 16:18:39.093 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Jobs" AS "j"
+2026-05-22 16:18:39.093 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Jobs" AS "j"
+WHERE "j"."IsActive"
+2026-05-22 16:18:39.093 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Applications" AS "a"
+2026-05-22 16:18:39.093 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Companies" AS "c"
+WHERE NOT ("c"."IsApproved") AND "c"."IsActive"
+2026-05-22 16:18:39.093 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Companies" AS "c"
+WHERE "c"."IsApproved"
+2026-05-22 16:18:39.094 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "a"."Status", COUNT(*)
+FROM "Applications" AS "a"
+GROUP BY "a"."Status"
+2026-05-22 16:18:39.094 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__sixMonthsAgo_0='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."Year", "t"."Month", COUNT(*) AS "Count"
+FROM (
+    SELECT CAST(strftime('%Y', "j"."CreatedAt") AS INTEGER) AS "Year", CAST(strftime('%m', "j"."CreatedAt") AS INTEGER) AS "Month"
+    FROM "Jobs" AS "j"
+    WHERE "j"."CreatedAt" >= @__sixMonthsAgo_0
+) AS "t"
+GROUP BY "t"."Year", "t"."Month"
+2026-05-22 16:18:39.094 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "a0"."FirstName" || ' ' || "a0"."LastName" AS "UserName", "t"."Action", "t"."Description", "t"."CreatedAt"
+FROM (
+    SELECT "a"."Action", "a"."CreatedAt", "a"."Description", "a"."UserId"
+    FROM "ActivityLogs" AS "a"
+    ORDER BY "a"."CreatedAt" DESC
+    LIMIT @__p_0
+) AS "t"
+INNER JOIN "AspNetUsers" AS "a0" ON "t"."UserId" = "a0"."Id"
+ORDER BY "t"."CreatedAt" DESC
+2026-05-22 16:18:39.094 +05:30 [INF] Executing ViewResult, running view Dashboard.
+2026-05-22 16:18:39.097 +05:30 [INF] Executed ViewResult - view Dashboard executed in 2.6981ms.
+2026-05-22 16:18:39.097 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.AdminController.Dashboard (InternshipPortal.Web) in 7.5682ms
+2026-05-22 16:18:39.097 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.AdminController.Dashboard (InternshipPortal.Web)'
+2026-05-22 16:18:39.097 +05:30 [INF] HTTP GET /Admin/Dashboard responded 200 in 8.0337 ms
+2026-05-22 16:18:39.098 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/Admin/Dashboard - 200 null text/html; charset=utf-8 9.3451ms
+2026-05-22 16:18:40.965 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/Auth/Logout - application/x-www-form-urlencoded 225
+2026-05-22 16:18:40.967 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.AuthController.Logout (InternshipPortal.Web)'
+2026-05-22 16:18:40.974 +05:30 [INF] Route matched with {action = "Logout", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Logout() on controller InternshipPortal.Web.Controllers.AuthController (InternshipPortal.Web).
+2026-05-22 16:18:40.978 +05:30 [INF] AuthenticationScheme: Identity.Application signed out.
+2026-05-22 16:18:40.979 +05:30 [INF] AuthenticationScheme: Identity.External signed out.
+2026-05-22 16:18:40.979 +05:30 [INF] AuthenticationScheme: Identity.TwoFactorUserId signed out.
+2026-05-22 16:18:40.979 +05:30 [INF] Executing RedirectResult, redirecting to /.
+2026-05-22 16:18:40.979 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.AuthController.Logout (InternshipPortal.Web) in 5.2663ms
+2026-05-22 16:18:40.979 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.AuthController.Logout (InternshipPortal.Web)'
+2026-05-22 16:18:40.979 +05:30 [INF] HTTP POST /Auth/Logout responded 302 in 12.9923 ms
+2026-05-22 16:18:40.980 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/Auth/Logout - 302 0 null 14.7484ms
+2026-05-22 16:18:40.981 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5000/ - null null
+2026-05-22 16:18:40.982 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.HomeController.Index (InternshipPortal.Web)'
+2026-05-22 16:18:40.982 +05:30 [INF] Route matched with {action = "Index", controller = "Home"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Index() on controller InternshipPortal.Web.Controllers.HomeController (InternshipPortal.Web).
+2026-05-22 16:18:40.985 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."Id", "t"."ApplicationDeadline", "t"."Category", "t"."CompanyId", "t"."CreatedAt", "t"."Description", "t"."Duration", "t"."ExperienceLevel", "t"."IsActive", "t"."IsFeatured", "t"."IsRemote", "t"."JobType", "t"."Location", "t"."MaxApplicants", "t"."MaxSalary", "t"."MinSalary", "t"."Requirements", "t"."Responsibilities", "t"."SalaryPeriod", "t"."Title", "t"."UpdatedAt", "t"."ViewCount", "t"."Id0", "t"."CompanySize", "t"."CreatedAt0", "t"."Description0", "t"."FoundedYear", "t"."Industry", "t"."IsActive0", "t"."IsApproved", "t"."Location0", "t"."LogoUrl", "t"."Name", "t"."UpdatedAt0", "t"."UserId", "t"."Website", "t0"."JobId", "t0"."SkillId", "t0"."Id", "t0"."Category", "t0"."IsActive", "t0"."Name"
+FROM (
+    SELECT "j"."Id", "j"."ApplicationDeadline", "j"."Category", "j"."CompanyId", "j"."CreatedAt", "j"."Description", "j"."Duration", "j"."ExperienceLevel", "j"."IsActive", "j"."IsFeatured", "j"."IsRemote", "j"."JobType", "j"."Location", "j"."MaxApplicants", "j"."MaxSalary", "j"."MinSalary", "j"."Requirements", "j"."Responsibilities", "j"."SalaryPeriod", "j"."Title", "j"."UpdatedAt", "j"."ViewCount", "c"."Id" AS "Id0", "c"."CompanySize", "c"."CreatedAt" AS "CreatedAt0", "c"."Description" AS "Description0", "c"."FoundedYear", "c"."Industry", "c"."IsActive" AS "IsActive0", "c"."IsApproved", "c"."Location" AS "Location0", "c"."LogoUrl", "c"."Name", "c"."UpdatedAt" AS "UpdatedAt0", "c"."UserId", "c"."Website"
+    FROM "Jobs" AS "j"
+    INNER JOIN "Companies" AS "c" ON "j"."CompanyId" = "c"."Id"
+    WHERE "j"."IsActive" AND "j"."IsFeatured" AND "c"."IsApproved"
+    ORDER BY "j"."CreatedAt" DESC
+    LIMIT @__p_0
+) AS "t"
+LEFT JOIN (
+    SELECT "j0"."JobId", "j0"."SkillId", "s"."Id", "s"."Category", "s"."IsActive", "s"."Name"
+    FROM "JobSkills" AS "j0"
+    INNER JOIN "Skills" AS "s" ON "j0"."SkillId" = "s"."Id"
+) AS "t0" ON "t"."Id" = "t0"."JobId"
+ORDER BY "t"."CreatedAt" DESC, "t"."Id", "t"."Id0", "t0"."JobId", "t0"."SkillId"
+2026-05-22 16:18:40.987 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "t"."Id", "t"."ApplicationDeadline", "t"."Category", "t"."CompanyId", "t"."CreatedAt", "t"."Description", "t"."Duration", "t"."ExperienceLevel", "t"."IsActive", "t"."IsFeatured", "t"."IsRemote", "t"."JobType", "t"."Location", "t"."MaxApplicants", "t"."MaxSalary", "t"."MinSalary", "t"."Requirements", "t"."Responsibilities", "t"."SalaryPeriod", "t"."Title", "t"."UpdatedAt", "t"."ViewCount", "t"."Id0", "t"."CompanySize", "t"."CreatedAt0", "t"."Description0", "t"."FoundedYear", "t"."Industry", "t"."IsActive0", "t"."IsApproved", "t"."Location0", "t"."LogoUrl", "t"."Name", "t"."UpdatedAt0", "t"."UserId", "t"."Website", "t0"."JobId", "t0"."SkillId", "t0"."Id", "t0"."Category", "t0"."IsActive", "t0"."Name"
+FROM (
+    SELECT "j"."Id", "j"."ApplicationDeadline", "j"."Category", "j"."CompanyId", "j"."CreatedAt", "j"."Description", "j"."Duration", "j"."ExperienceLevel", "j"."IsActive", "j"."IsFeatured", "j"."IsRemote", "j"."JobType", "j"."Location", "j"."MaxApplicants", "j"."MaxSalary", "j"."MinSalary", "j"."Requirements", "j"."Responsibilities", "j"."SalaryPeriod", "j"."Title", "j"."UpdatedAt", "j"."ViewCount", "c"."Id" AS "Id0", "c"."CompanySize", "c"."CreatedAt" AS "CreatedAt0", "c"."Description" AS "Description0", "c"."FoundedYear", "c"."Industry", "c"."IsActive" AS "IsActive0", "c"."IsApproved", "c"."Location" AS "Location0", "c"."LogoUrl", "c"."Name", "c"."UpdatedAt" AS "UpdatedAt0", "c"."UserId", "c"."Website"
+    FROM "Jobs" AS "j"
+    INNER JOIN "Companies" AS "c" ON "j"."CompanyId" = "c"."Id"
+    WHERE "j"."IsActive" AND "c"."IsApproved"
+    ORDER BY "j"."CreatedAt" DESC
+    LIMIT @__p_0
+) AS "t"
+LEFT JOIN (
+    SELECT "j0"."JobId", "j0"."SkillId", "s"."Id", "s"."Category", "s"."IsActive", "s"."Name"
+    FROM "JobSkills" AS "j0"
+    INNER JOIN "Skills" AS "s" ON "j0"."SkillId" = "s"."Id"
+) AS "t0" ON "t"."Id" = "t0"."JobId"
+ORDER BY "t"."CreatedAt" DESC, "t"."Id", "t"."Id0", "t0"."JobId", "t0"."SkillId"
+2026-05-22 16:18:40.988 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Jobs" AS "j"
+WHERE "j"."IsActive"
+2026-05-22 16:18:40.988 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM "Companies" AS "c"
+WHERE "c"."IsApproved"
+2026-05-22 16:18:40.989 +05:30 [INF] Executing ViewResult, running view Index.
+2026-05-22 16:18:40.991 +05:30 [INF] Executed ViewResult - view Index executed in 2.2507ms.
+2026-05-22 16:18:40.991 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.HomeController.Index (InternshipPortal.Web) in 9.0017ms
+2026-05-22 16:18:40.991 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.HomeController.Index (InternshipPortal.Web)'
+2026-05-22 16:18:40.991 +05:30 [INF] HTTP GET / responded 200 in 9.1942 ms
+2026-05-22 16:18:40.991 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5000/ - 200 null text/html; charset=utf-8 9.52ms
+2026-05-22 16:18:51.485 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5000/api/chat - application/json 37
+2026-05-22 16:18:51.486 +05:30 [INF] Executing endpoint 'InternshipPortal.Web.Controllers.Api.ChatApiController.SendMessage (InternshipPortal.Web)'
+2026-05-22 16:18:51.497 +05:30 [INF] Route matched with {action = "SendMessage", controller = "ChatApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] SendMessage(InternshipPortal.Core.DTOs.ChatRequestDto) on controller InternshipPortal.Web.Controllers.Api.ChatApiController (InternshipPortal.Web).
+2026-05-22 16:18:51.522 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT "j"."Id", "j"."ApplicationDeadline", "j"."Category", "j"."CompanyId", "j"."CreatedAt", "j"."Description", "j"."Duration", "j"."ExperienceLevel", "j"."IsActive", "j"."IsFeatured", "j"."IsRemote", "j"."JobType", "j"."Location", "j"."MaxApplicants", "j"."MaxSalary", "j"."MinSalary", "j"."Requirements", "j"."Responsibilities", "j"."SalaryPeriod", "j"."Title", "j"."UpdatedAt", "j"."ViewCount", "c"."Id", "c"."CompanySize", "c"."CreatedAt", "c"."Description", "c"."FoundedYear", "c"."Industry", "c"."IsActive", "c"."IsApproved", "c"."Location", "c"."LogoUrl", "c"."Name", "c"."UpdatedAt", "c"."UserId", "c"."Website"
+FROM "Jobs" AS "j"
+INNER JOIN "Companies" AS "c" ON "j"."CompanyId" = "c"."Id"
+WHERE "j"."IsActive" AND "c"."IsApproved"
+ORDER BY "j"."CreatedAt" DESC
+LIMIT @__p_0
+2026-05-22 16:18:51.527 +05:30 [INF] Executing OkObjectResult, writing value of type 'InternshipPortal.Core.DTOs.ChatResponseDto'.
+2026-05-22 16:18:51.529 +05:30 [INF] Executed action InternshipPortal.Web.Controllers.Api.ChatApiController.SendMessage (InternshipPortal.Web) in 32.4623ms
+2026-05-22 16:18:51.529 +05:30 [INF] Executed endpoint 'InternshipPortal.Web.Controllers.Api.ChatApiController.SendMessage (InternshipPortal.Web)'
+2026-05-22 16:18:51.529 +05:30 [INF] HTTP POST /api/chat responded 200 in 43.5171 ms
+2026-05-22 16:18:51.530 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5000/api/chat - 200 null application/json; charset=utf-8 44.3276ms
